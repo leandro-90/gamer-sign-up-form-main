@@ -1,8 +1,5 @@
-header {
-}
-
 .header__color {
-    color: #bff538;
+  color: #bff538;
 }
 
 .header__title {
@@ -11,10 +8,12 @@ header {
   line-height: 80px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  margin-bottom: 30px;
 }
 
 .header__subtitle {
-    font-family: "jetbrains";
-    line-height: 24px;
-    text-transform: uppercase;
+  font-family: "jetbrains";
+  line-height: 24px;
+  text-transform: uppercase;
+  margin: 0 0 80px;
 }

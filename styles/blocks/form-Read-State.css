@@ -1,0 +1,35 @@
+.form-Read-State {
+  font-family: "orbitron";
+}
+
+.form-Read-State__operatorID {
+  border-top: solid 1px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-Read-State__unassigned {
+  opacity: 60%;
+  font-family: "orbitron";
+  font-size: 2em;
+  margin: 0;
+}
+
+.form-Read-State__list {
+  list-style: none;
+  padding: 0;
+}
+
+.form-Read-State__list-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 15px 0;
+}
+
+.form-Read-state__line-item {
+  height: 1px;
+  background-color: white;
+  width: 100%;
+  margin: auto 0;
+}
