@@ -24,7 +24,7 @@ Os designs foram criados com as seguintes larguras:
 
 ### Verde-limão (Lime)
 
-- Verde-limão 500: hsl(77 90% 59%)
+- Verde-limão 500: #bff538
 - Verde-limão 700: hsl(77 67% 39%)
 
 ### Vermelho (Red)
@@ -61,7 +61,8 @@ Os designs foram criados com as seguintes larguras:
 
 ### Predefinições de texto
 
-No design, o texto aparece em letras maiúsculas, configurado via CSS (`text-transform: uppercase`); portanto, escreva-o com a capitalização normal no seu HTML. - Predefinição 1: Orbitron 800, 72px / 80px, espaçamento entre letras 0,04em, letras maiúsculas (tablet: 40px / 48px, mobile: 36px / 40px)
+No design, o texto aparece em letras maiúsculas, configurado via CSS (`text-transform: uppercase`); portanto, escreva-o com a capitalização normal no seu HTML.
+- Predefinição 1: Orbitron 800, 72px / 80px, espaçamento entre letras 0,04em, letras maiúsculas (tablet: 40px / 48px, mobile: 36px / 40px)
 - Predefinição 2: Orbitron 800, 24px / 32px, espaçamento entre letras 0,04em
 - Predefinição 3: Orbitron 800, 16px / 24px, espaçamento entre letras 0,16em
 - Predefinição 4: JetBrains Mono 400, 16px / 24px (senhas mascaradas: espaçamento entre letras 0,16em)
@@ -69,6 +70,7 @@ No design, o texto aparece em letras maiúsculas, configurado via CSS (`text-tra
 - Predefinição 5 (negrito): JetBrains Mono 700, 14px / 24px, espaçamento entre letras 0,16em, letras maiúsculas
 - Predefinição 6: JetBrains Mono 400, 12px / 16px, espaçamento entre letras 0,16em, letras maiúsculas
 - Predefinição 7: JetBrains Mono 400, 12px / 16px
+
 
 ## Espaçamento e cantos
 

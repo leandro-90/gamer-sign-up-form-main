@@ -1,0 +1,10 @@
+@font-face {
+  font-family: "orbitron";
+  src: url("../fonts/orbitron/static/orbitron-800.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "jetbrains";
+  src: url("../fonts/jetbrains-mono/static/jetbrains-mono-400.ttf")
+    format("truetype");
+}
