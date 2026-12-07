@@ -72,6 +72,7 @@
     <section>
       <form class="form-nexus">
         <fieldset class="form">
+          <!-- Blocos laterais -->
           <div class="form-nexus__blockBorder form-nexus__blockBorder_first"></div>
           <div class="form-nexus__blockBorder form-nexus__blockBorder_secund"></div>
           <div class="form-nexus__blockBorder form-nexus__blockBorder_third"></div>
@@ -84,19 +85,28 @@
             <p class="form__heading-newOperator">New operator</p>
             <p class="form__heading-fieldsRequired opacity">All fields required</p>
           </div>
-          <label for=""><span class="color">></span> Callsign<input type="text" name="" id=""></label>
-          <label for=""><span class="color">></span> Email<input type="email" name="" id=""></label>
-          <label for=""><span class="color">></span> Password<input type="password" name="" id=""></label>
-          <label for=""><span class="color">></span> Confirm password<input type="password" name="" id=""></label>
-
-          <!-- All required
-          e.g. Vortex_07
-          3–20 characters: letters, numbers, _ or -
+          <div class="form-inputs">
+            <label class="form__label" for="userName"><span class="color">></span> Callsign</label><input
+              class="form__input" type="text" id="userName" placeholder="e.g. Vortex_07">
+            <label class="form__label-rules opacity">3–20 characters: letters, numbers, _ or -</label>
+            <label class="form__label" for="email"><span class="color">></span> Email</label><input class="form__input"
+              type="email" id="email" placeholder="you@example.com">
+            <label class="form__label" for="password"><span class="color">></span> Password</label><input
+              class="form__input" type="password" id="password">
+            <label class="form__label-rules opacity"></label>
+            <label class="form__label" for="confirmPassword"><span class="color">></span> Confirm password</label><input
+              class="form__input" type="password" id="confirmPassword">
+            <div class="form-terms">
+              <input class="form__input form-inputCheckbox" type="checkbox" id="terms"><label
+                class="form__label-checkbox" for="terms">I
+                accept the Terms and Privacy Policy.</label>
+            </div>
+          </div>
+          <!--
           Enter a callsign
           Use at least 3 characters
           Use 20 characters or fewer
           Use letters, numbers, _ or - only
-          you@example.com
           Enter your email
           Enter a valid email, like you@example.com -->
           <!-- Show / hide password button -->
@@ -111,7 +121,6 @@
           <!-- Show / hide password button -->
           <!-- Confirm your password
           Passwords don't match
-          I accept the Terms and Privacy Policy.
           Accept the terms to continue
           Initialize account -->
           <!-- Loading -->

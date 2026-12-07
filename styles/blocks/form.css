@@ -1,16 +1,17 @@
 .form {
   height: 100vh;
   padding: 30px;
-  font-family: "jetbrains";
-  text-transform: uppercase;
   border-color: rgba(0, 0, 0, 0.4);
   position: relative;
+  background-color: rgba(0, 0, 128, 0.247);
 }
 
 .form__heading {
   display: flex;
   justify-content: space-between;
-  border-bottom: solid 1px rgba(255, 255, 255, 0.4);
+  border-bottom: solid 1px rgba(255, 255, 255, 0.6);
+  font-family: "jetbrains";
+  text-transform: uppercase;
 }
 
 .form__heading-newOperator {
@@ -79,4 +80,40 @@
   bottom: 0;
   right: 0;
   width: 1px;
+}
+
+.form-inputs {
+  display: flex;
+  flex-direction: column;
+  font-family: "jetbrains";
+}
+
+.form-terms {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  padding-top: 20px;
+  column-gap: 20px;
+}
+
+.form-inputCheckbox {
+  transform: scale(1.5);
+}
+
+.form__label-checkbox {
+  font-size: 12px;
+}
+
+.form__label {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 10px;
+  margin-left: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+  opacity: 70%;
+}
+
+.form__input {
+  padding: 10px 10px 10px 15px;
 }
