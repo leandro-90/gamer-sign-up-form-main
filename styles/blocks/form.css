@@ -126,6 +126,7 @@
 
 .form__label-rules {
   margin-top: 10px;
+  font-size: 0.7em;
 }
 
 .form__input-statusPassword {
@@ -136,18 +137,18 @@
 .form__input-iconPassword {
   width: 20px;
   position: absolute;
-  transform: translate(22.5em, 16.8em);
+  transform: translate(22.5em, 16.5em);
 }
 
 .form__input-iconConfirmPassword {
   width: 20px;
   position: absolute;
-  transform: translate(22.5em, 25.4em);
+  transform: translate(22.5em, 24.3em);
 }
 
 .form__input-statusLine {
   background-color: rgba(255, 255, 255, 0.4);
   height: 2px;
   width: 100%;
-  margin: 2% 0;
+  margin-top: 2%;
 }
