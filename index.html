@@ -92,13 +92,19 @@
             <label class="form__label" for="email"><span class="color">></span> Email</label><input class="form__input"
               type="email" id="email" placeholder="you@example.com">
             <label class="form__label" for="password"><span class="color">></span> Password</label><input
-              class="form__input" type="password" id="password">
-            <label class="form__label-rules opacity"></label>
+              class="form__input" type="password" id="password"><img class="form__input-iconPassword"
+              src="./assets/images/icon-eye-off.svg" alt="">
+            <div class="form__input-statusPassword">
+              <span class="form__input-statusLine"></span><span class="form__input-statusLine"></span><span
+                class="form__input-statusLine"></span><span class="form__input-statusLine"></span>
+            </div>
+            <label class="form__label-rules opacity">Use at least 8 characters</label>
             <label class="form__label" for="confirmPassword"><span class="color">></span> Confirm password</label><input
-              class="form__input" type="password" id="confirmPassword">
+              class="form__input" type="password" id="confirmPassword"><img class="form__input-iconConfirmPassword"
+              src="./assets/images/icon-eye-off.svg" alt="">
             <div class="form-terms">
-              <input class="form__input form-inputCheckbox" type="checkbox" id="terms"><label
-                class="form__label-checkbox" for="terms">I
+              <input class="form-inputCheckbox" type="checkbox" id="terms"><label class="form__label-checkbox"
+                for="terms">I
                 accept the Terms and Privacy Policy.</label>
             </div>
           </div>
@@ -116,8 +122,7 @@
           Fair
           Good
           Strong
-          Enter a password
-          Use at least 8 characters -->
+          Enter a password -->
           <!-- Show / hide password button -->
           <!-- Confirm your password
           Passwords don't match

@@ -116,4 +116,38 @@
 
 .form__input {
   padding: 10px 10px 10px 15px;
+  background-color: black;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+#password {
+  position: relative;
+}
+
+.form__label-rules {
+  margin-top: 10px;
+}
+
+.form__input-statusPassword {
+  display: flex;
+  gap: 6px;
+}
+
+.form__input-iconPassword {
+  width: 20px;
+  position: absolute;
+  transform: translate(22.5em, 16.8em);
+}
+
+.form__input-iconConfirmPassword {
+  width: 20px;
+  position: absolute;
+  transform: translate(22.5em, 25.4em);
+}
+
+.form__input-statusLine {
+  background-color: rgba(255, 255, 255, 0.4);
+  height: 2px;
+  width: 100%;
+  margin: 2% 0;
 }
