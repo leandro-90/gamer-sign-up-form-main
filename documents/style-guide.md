@@ -41,7 +41,7 @@ Os designs foram criados com as seguintes larguras:
 
 ### Transparente
 
-- Verde-limão alpha 60: hsl(77 90% 59% / 0.6)
+- Verde-limão alpha 60: hsl(77, 90%, 59%, 0.6)
 - Verde-limão alpha 40: hsl(77 90% 59% / 0.4)
 - Azul-marinho alpha 80: hsl(214 60% 2% / 0.8)
 - Azul-marinho alpha 60: hsl(214 60% 2% / 0.6)

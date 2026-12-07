@@ -1,5 +1,7 @@
-body {
+.page {
+  display: flex;
   background-color: black;
   color: white;
   padding: 3% 4%;
+  gap: 7%;
 }

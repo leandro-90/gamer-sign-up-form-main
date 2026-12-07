@@ -9,10 +9,10 @@
 }
 
 .form-Read-State__unassigned {
-  opacity: 60%;
+  opacity: 70%;
   font-family: "orbitron";
   font-size: 2em;
-  margin: 0;
+  margin-top: 0;
 }
 
 .form-Read-State__list {

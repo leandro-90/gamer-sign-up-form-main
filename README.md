@@ -1,191 +1,84 @@
-# NEONCORE | Formulário de Cadastro Gamer
+# Frontend Mentor - Formulário de cadastro para gamers
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000000)
+![Prévia do design para o desafio de programação de um formulário de cadastro para gamers](./preview.jpg)
 
-Interface responsiva de cadastro para o universo NEONCORE, desenvolvida a partir do desafio de frontend **Gamer sign-up form**.
+## Bem-vindo(a)! 👋
 
-> **Status do projeto: em desenvolvimento.** A interface visual está sendo construída e as funcionalidades interativas ainda estão sendo implementadas.
+Obrigado por conferir este desafio de programação.
 
-## Sobre o projeto
+Os desafios do [Frontend Mentor](https://www.frontendmentor.io) ajudam você a aprimorar suas habilidades de programação por meio da criação de projetos realistas.
 
-O projeto apresenta um formulário de criação de conta para uma rede de jogos competitivos. A experiência foi planejada para incluir validação de campos, medição da força da senha, controle de visibilidade da senha, estados de envio e feedback acessível.
+**Para realizar este desafio, você precisa ter conhecimentos básicos de HTML, CSS e JavaScript.**
 
-Esta versao utiliza tecnologias web nativas, sem frameworks ou bibliotecas de interface.
+## O desafio
 
-## Funcionalidades planejadas
+Crie um formulário de cadastro para a NEONCORE, uma rede voltada para jogos competitivos, deixando-o o mais fiel possível ao design fornecido.
 
-- Validação de callsign, e-mail, senha e confirmação
-- Indicador de força da senha
-- Alternância para mostrar ou ocultar senhas
-- Estados de foco, erro, preenchimento, envio e sucesso
-- Mensagens associadas aos campos para tecnologias assistivas
-- Navegação por teclado
-- Layout responsivo para dispositivos móveis e desktop
+O foco principal está nos estados do formulário. Todos os campos possuem validação; o campo de senha conta com um medidor de força e um botão para exibir/ocultar o conteúdo; e o botão de envio apresenta estados de carregamento e de sucesso. O grande diferencial deste desafio é garantir que tudo isso funcione corretamente para usuários que utilizam teclado ou leitores de tela.
 
-## Tecnologias
+Você pode utilizar as ferramentas que preferir para concluir o desafio. Portanto, se houver algo que você queira praticar, sinta-se à vontade para explorar! Os usuários devem ser capazes de:
 
-- HTML5 semântico
-- CSS3
-- JavaScript
-- Normalize.css
-- Orbitron e JetBrains Mono
+- Preencher o formulário com um identificador (callsign), e-mail, senha e confirmação de senha, além de aceitar os termos.
+- Receber mensagens de validação do formulário caso:
+- Algum campo não seja preenchido.
+- O identificador tenha menos de 3 caracteres, mais de 20, ou contenha caracteres que não sejam letras, números, `_` ou `-`.
+- O endereço de e-mail não esteja no formato correto.
+- A senha tenha menos de 8 caracteres.
+- As senhas não coincidam.
+- A caixa de seleção dos termos não esteja marcada.
+- Exibir ou ocultar a senha usando o botão com ícone de olho.
+- Visualizar um indicador de força da senha que é atualizado conforme o usuário digita.
+- Observar um estado de carregamento no botão durante o envio do formulário, seguido por uma mensagem de sucesso.
+- Preencher o formulário utilizando apenas o teclado.
+- Ter os campos, dicas, mensagens de erro e a mensagem de sucesso anunciados por leitores de tela.
+- Visualizar um layout otimizado para a interface, adaptado ao tamanho da tela do dispositivo.
+- Visualizar estados de *hover* (passar o cursor) e *focus* (foco) em todos os elementos interativos da página.
 
-## Estrutura do projeto
+A exibição do "ID do Operador" (*Operator ID*) ao lado do formulário, na versão para desktop, é um elemento opcional. Ele reflete o que acontece no formulário; portanto, você pode implementá-lo após o formulário principal estar funcional.
 
-```text
-gamer-sign-up-form-main/
-├── .gitignore
-├── index.html
-├── README.md
-├── README-PROFISSIONAL.md
-├── assets/
-│   ├── fonts/
-│   │   ├── font.css
-│   │   ├── jetbrains-mono/
-│   │   │   ├── OFL.txt
-│   │   │   ├── jetbrains-mono-variable.ttf
-│   │   │   └── static/
-│   │   │       ├── jetbrains-mono-400.ttf
-│   │   │       └── jetbrains-mono-700.ttf
-│   │   └── orbitron/
-│   │       ├── OFL.txt
-│   │       ├── orbitron-variable.ttf
-│   │       └── static/
-│   │           └── orbitron-800.ttf
-│   └── images/
-│       ├── favicon-32x32.png
-│       ├── icon-alert.svg
-│       ├── icon-eye-off.svg
-│       ├── icon-eye.svg
-│       ├── icon-hex-check.svg
-│       ├── icon-tick-16.svg
-│       ├── icon-tick-20.svg
-│       ├── logo.svg
-│       └── pattern-backdrop.svg
-├── design/
-│   ├── active-states-focus.jpg
-│   ├── active-states-hover.jpg
-│   ├── desktop-design-error.jpg
-│   ├── desktop-design-filled.jpg
-│   ├── desktop-design-password-visible.jpg
-│   ├── desktop-design-strength-fair.jpg
-│   ├── desktop-design-strength-good.jpg
-│   ├── desktop-design-strength-weak.jpg
-│   ├── desktop-design-submitting.jpg
-│   ├── desktop-design-success.jpg
-│   ├── desktop-design-terms-error.jpg
-│   ├── desktop-design.jpg
-│   ├── mobile-design-error.jpg
-│   ├── mobile-design-filled.jpg
-│   ├── mobile-design-success.jpg
-│   ├── mobile-design.jpg
-│   └── preview.jpg
-├── documents/
-│   ├── AGENTS.md
-│   ├── CLAUDE.md
-│   ├── README-template.md
-│   ├── checklist.md
-│   └── style-guide.md
-├── imports/
-│   └── import.css
-├── script/
-│   └── script.js
-├── styles/
-│   ├── style.css
-│   └── blocks/
-│       ├── footer.css
-│       ├── header.css
-│       └── page.css
-└── vendor/
-    ├── package.json
-    ├── package-lock.json
-    └── node_modules/
-        ├── .package-lock.json
-        └── normalize.css/
-            ├── CHANGELOG.md
-            ├── LICENSE.md
-            ├── README.md
-            ├── normalize.css
-            └── package.json
-```
+## Comportamento do formulário
 
-### Descrição das principais áreas
+Os designs apresentam cada estado, mas uma imagem estática não consegue demonstrar a transição entre eles. Veja a seguir como o formulário deve se comportar.
 
-- `index.html`: contém a estrutura semântica da página, o cabeçalho, os estados preparados para o formulário e o rodapé.
-- `script/script.js`: reserva a lógica JavaScript para validação, força da senha, visibilidade dos campos, envio e feedback ao usuário.
-- `imports/import.css`: concentra os imports dos estilos, fontes e da biblioteca Normalize.css.
-- `styles/style.css`: arquivo principal existente para estilos globais ou extensões futuras.
-- `styles/blocks/page.css`: estilos gerais do corpo da página.
-- `styles/blocks/header.css`: estilos da marca, título e subtítulo do cabeçalho.
-- `styles/blocks/footer.css`: estilos do rodapé e dos links de atribuição.
-- `assets/fonts/font.css`: define as fontes locais Orbitron e JetBrains Mono.
-- `assets/fonts/jetbrains-mono/`: arquivos de licença, variável e estilos estáticos da fonte JetBrains Mono.
-- `assets/fonts/orbitron/`: arquivos de licença, variável e estilos estáticos da fonte Orbitron.
-- `assets/images/`: favicon, logotipo, padrão visual e ícones dos estados da interface.
-- `design/`: capturas dos layouts desktop, mobile e estados ativos utilizados como referência.
-- `documents/style-guide.md`: cores, tipografia, espaçamento, acessibilidade e especificações visuais.
-- `documents/README-template.md`: modelo de documentação baseado no desafio do Frontend Mentor.
-- `documents/checklist.md`: lista de requisitos funcionais e de interface.
-- `documents/AGENTS.md`: orientações de atuação e prioridades para apoio ao desenvolvimento.
-- `documents/CLAUDE.md`: instruções adicionais de contexto para agentes de desenvolvimento.
-- `vendor/package.json`: declaração da dependência Normalize.css.
-- `vendor/package-lock.json`: versões exatas e metadados da árvore de dependências.
-- `vendor/node_modules/normalize.css/`: implementação e arquivos de documentação da Normalize.css.
-- `.gitignore`: regras de arquivos e diretórios ignorados pelo Git.
+### Verificação dos campos
 
-## Autor
+- Um campo é verificado quando perde o foco e contém algum dado. Se um campo for deixado sem nunca ter sido preenchido, nenhuma mensagem é exibida.
+- Uma vez verificado, o campo passa a ser reavaliado a cada tecla pressionada. Se houver um erro, ele desaparece assim que o problema é corrigido; o ícone de verificação aparece assim que o valor se torna válido.
+- Antes de um campo ser verificado pela primeira vez, a mensagem de campo vazio só aparece no momento do envio do formulário.
+- O identificador deve ter os espaços em branco removidos (*trim*) antes da verificação; assim, um identificador composto apenas por espaços é considerado vazio.
+- Ao digitar a senha, o campo de confirmação de senha é reavaliado, caso já tenha sido verificado anteriormente.
+- O erro referente aos termos só aparece no momento do envio e desaparece assim que a caixa de seleção é alterada. ### Intensidade da senha
 
-- **Leandro Ferreira**
-- LinkedIn: [linkedin.com/in/leandro-ferreira-65012844a](https://www.linkedin.com/in/leandro-ferreira-65012844a/)
-- Discord: `leandro_f.98`
+- O indicador é atualizado a partir do primeiro caractere digitado pelo usuário. Se o campo estiver vazio, nenhum segmento ou rótulo é exibido.
+- Senhas com menos de 8 caracteres são sempre consideradas "Fracas".
+- A partir de 8 caracteres, atribui-se um ponto para cada um dos seguintes critérios: ter 8 ou mais caracteres, ter 12 ou mais caracteres, conter letras maiúsculas e minúsculas, incluir um número e incluir um símbolo. A pontuação máxima é 4: 1 ponto significa "Fraca", 2 pontos "Razoável", 3 pontos "Boa" e 4 pontos "Forte".
+- Por exemplo: `neoncore` é "Fraca", `neoncore99` é "Razoável", `Neoncore99` é "Boa" e `Tr4nsm1t!Nexus` é "Forte".
+- A indicação de intensidade serve apenas como orientação. A única regra obrigatória para a senha é ter 8 ou mais caracteres.
 
-## Como executar
+### Envio do formulário
 
-Nao e necessario instalar dependencias para visualizar a pagina principal.
+- Caso o envio seja inválido, verifique todos os campos, posicione o foco no primeiro campo com erro e informe quantos campos precisam de atenção — por exemplo: "3 campos precisam de atenção".
+- Se o envio for válido, oculte as senhas que estiverem visíveis, bloqueie os campos e exiba o texto `Transmitting_` no botão. Como não há um servidor neste desafio, aguarde um instante antes de exibir a mensagem de sucesso.
+- Após o sucesso, a mensagem correspondente substitui o formulário no mesmo painel, e o foco é movido para o título da mensagem de sucesso.
 
-1. Clone o repositorio:
+## Sugestões para praticar
 
-```bash
-git clone https://github.com/leandro-90/gamer-sign-up-form-main.git
-cd gamer-sign-up-form-main
-```
+O design oferece bastante conteúdo para você desenvolver. Se quiser ir além, aqui estão algumas extensões opcionais para experimentar:
 
-2. Abra o arquivo `index.html` diretamente no navegador ou execute um servidor local:
+- Implemente a exibição do "ID do Operador" (Operator ID) de modo que ela seja atualizada conforme cada campo é validado (aprovado ou reprovado).
+- Adicione um efeito de "tremor" ao painel caso o envio seja inválido, garantindo que esse movimento seja desativado para usuários que preferem configurações de "movimento reduzido".
+- Crie uma animação para a verificação hexadecimal (hex check) na tela de sucesso, fazendo com que ela seja desenhada na tela.
+- Avise os usuários caso a tecla Caps Lock esteja ativada enquanto digitam uma senha.
+- Personalize o preenchimento automático (autofill) do navegador, a seleção de texto e a barra de rolagem para que combinem com o tema escuro.
+- Crie um formulário de login que reutilize os estilos definidos para os campos, botões e mensagens de erro.
 
-```bash
-python -m http.server 5500
-```
+## Primeiros passos
 
-3. Acesse `http://localhost:5500`.
+### O que está incluído
 
-## Acessibilidade
+Sua tarefa é desenvolver o projeto seguindo os designs presentes na pasta `/design`. Você encontrará versões para dispositivos móveis (mobile) e desktop, além dos estados de erro, preenchimento e sucesso, indicadores de força e visibilidade de senha, estado de envio (submitting), e os estados de *hover* (passar o mouse) e *focus* (foco).
 
-O desenvolvimento considera boas práticas de acessibilidade, incluindo:
+No material para download:
 
-- Estrutura semântica
-- Navegação por teclado
-- Estados visuais de foco
-- Associacao de mensagens de erro aos campos
-- Anuncios de validacao e sucesso para leitores de tela
-
-## Status de desenvolvimento
-
-| Área | Status |
-| --- | --- |
-| Estrutura HTML | Em andamento |
-| Estilos responsivos | Em andamento |
-| Validacao JavaScript | Planejada |
-| Medidor de força da senha | Planejado |
-| Estados de envio e sucesso | Planejados |
-| Testes de acessibilidade | Planejados |
-
-## Referencias visuais
-
-As referencias em `design/` apresentam os estados desktop, mobile e estados interativos esperados. As especificacoes de cores, tipografia e espacamento estao reunidas em [documents/style-guide.md](./documents/style-guide.md).
-
-## Licenca
-
-Este projeto foi criado para fins educacionais como parte de um desafio de frontend. O desafio original pertence ao Frontend Mentor.
+- Designs para dispositivos móveis e desktop (formato JPG)
+- Todos os recursos (assets) necessários

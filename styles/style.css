@@ -1,7 +1,25 @@
+:root {
+  --limeGreen-color: #BFF538;
+}
+
 .opacity {
-    opacity: 40%;
+  opacity: 40%;
 }
 
 .upperCase {
-    text-transform: uppercase;
+  text-transform: uppercase;
+}
+
+.first-block {
+  width: 50%;
+}
+
+.secund-block {
+  display: flex;
+  flex-direction: column;
+  width: 40%;
+}
+
+.color {
+  color: var(--limeGreen-color);
 }
