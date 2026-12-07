@@ -1,150 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="imports/import.css" />
+    <title>Frontend Mentor | Gamer sign-up form</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  <link rel="stylesheet" href="imports/import.css">
-  <title>Frontend Mentor | Gamer sign-up form</title>
-</head>
-
-<body>
-  <div class="page">
-    <div class="first-block">
-      <header>
-        <img src="assets/images/logo.svg" alt="Logo da neocore">
-        <h1 class="header__title"><span class="color">//</span> Join the nexus</h1>
-        <p class="header__subtitle opacity">Initialize your NEONCORE identity</p>
-      </header>
-      <section class="form-Read-State upperCase">
-        <div class="form-Read-State__operatorID opacity">
-          <p>Operator ID</p>
-          <p>0 / 5 ready</p>
-        </div>
-        <p class="form-Read-State__unassigned">Unassigned</p>
-        <ul class="form-Read-State__list opacity">
-          <span class="form-Read-State__list-item">
-            <li>Callsign</li>
-            <p class="form-Read-state__line-item"></p>
-            <li>Pending</li>
-          </span>
-          <span class="form-Read-State__list-item">
-            <li>Email</li>
-            <p class="form-Read-state__line-item"></p>
-            <li>Pending</li>
-          </span>
-          <span class="form-Read-State__list-item">
-            <li>Password</li>
-            <p class="form-Read-state__line-item"></p>
-            <li>Pending</li>
-          </span>
-          <span class="form-Read-State__list-item">
-            <li>Confirm</li>
-            <p class="form-Read-state__line-item"></p>
-            <li>Pending</li>
-          </span>
-          <span class="form-Read-State__list-item">
-            <li>Terms</li>
-            <p class="form-Read-state__line-item"></p>
-            <li>Required</li>
-          </span>
-          <!-- Dynamic: row statuses -->
-          <!-- <li class="form-Read-State__list-item itemHide">OK</li>
+  <body>
+    <div class="page">
+      <div class="first-block">
+        <header>
+          <img src="assets/images/logo.svg" alt="Logo da neocore" />
+          <h1 class="header__title">
+            <span class="color">//</span> Join the nexus
+          </h1>
+          <p class="header__subtitle opacity">
+            Initialize your NEONCORE identity
+          </p>
+        </header>
+        <section class="form-Read-State upperCase">
+          <div class="form-Read-State__operatorID opacity">
+            <p>Operator ID</p>
+            <p>0 / 5 ready</p>
+          </div>
+          <p class="form-Read-State__unassigned">Unassigned</p>
+          <ul class="form-Read-State__list opacity">
+            <span class="form-Read-State__list-item">
+              <li>Callsign</li>
+              <p class="form-Read-state__line-item"></p>
+              <li>Pending</li>
+            </span>
+            <span class="form-Read-State__list-item">
+              <li>Email</li>
+              <p class="form-Read-state__line-item"></p>
+              <li>Pending</li>
+            </span>
+            <span class="form-Read-State__list-item">
+              <li>Password</li>
+              <p class="form-Read-state__line-item"></p>
+              <li>Pending</li>
+            </span>
+            <span class="form-Read-State__list-item">
+              <li>Confirm</li>
+              <p class="form-Read-state__line-item"></p>
+              <li>Pending</li>
+            </span>
+            <span class="form-Read-State__list-item">
+              <li>Terms</li>
+              <p class="form-Read-state__line-item"></p>
+              <li>Required</li>
+            </span>
+            <!-- Dynamic: row statuses -->
+            <!-- <li class="form-Read-State__list-item itemHide">OK</li>
             <li class="form-Read-State__list-item itemHide">Locked</li> -->
-          <!-- Dynamic: fault codes shown on a row when its field has an error -->
-          <!-- <li class="form-Read-State__list-item itemHide">Missing</li>
+            <!-- Dynamic: fault codes shown on a row when its field has an error -->
+            <!-- <li class="form-Read-State__list-item itemHide">Missing</li>
             <li class="form-Read-State__list-item itemHide">Too short</li>
             <li class="form-Read-State__list-item itemHide">Too long</li>
             <li class="form-Read-State__list-item itemHide">Bad character</li>
             <li class="form-Read-State__list-item itemHide">Malformed</li>
             <li class="form-Read-State__list-item itemHide">Mismatch</li> -->
-        </ul>
-      </section>
-    </div>
-    <div class="secund-block">
-      <section>
-        <form class="form-nexus">
-          <fieldset class="form">
-            <!-- Blocos laterais de canto do formulário. -->
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_first"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_secund"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_third"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_fourth"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_fifth"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_sixth"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_seventh"></div>
-            <div class="form-nexus__blockBorder form-nexus__blockBorder_eighth"></div>
-            <div class="form__heading">
-              <p class="form__heading-newOperator">New operator</p>
-              <p class="form__heading-fieldsRequired opacity">All fields required</p>
-            </div>
-            <div class="form-inputs">
-              <label class="form__label" for="userName"><span class="color">></span> Callsign</label><input
-                class="form__input" type="text" id="userName" placeholder="e.g. Vortex_07" autocomplete="off">
-              <label class="form__label-rules opacity">3–20 characters: letters, numbers, _ or -</label>
-              <label class="form__label" for="email"><span class="color">></span> Email</label><input
-                class="form__input" type="email" id="email" placeholder="you@example.com">
-              <label class="form__label" for="password"><span class="color">></span> Password</label><input
-                class="form__input" type="password" id="password">
-              <!-- <img class="form__input-iconPassword"
-                src="./assets/images/icon-eye-off.svg" alt=""> -->
-              <div class="form__input-statusPassword">
-                <span class="form__input-statusLine"></span><span class="form__input-statusLine"></span><span
-                  class="form__input-statusLine"></span><span class="form__input-statusLine"></span>
+          </ul>
+        </section>
+      </div>
+      <div class="secund-block">
+        <section>
+          <form class="form-nexus">
+            <fieldset class="form">
+              <!-- Blocos laterais de canto do formulário. -->
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_first"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_secund"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_third"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_fourth"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_fifth"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_sixth"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_seventh"
+              ></div>
+              <div
+                class="form-nexus__blockBorder form-nexus__blockBorder_eighth"
+              ></div>
+              <div class="form__heading">
+                <p class="form__heading-newOperator">New operator</p>
+                <p class="form__heading-fieldsRequired opacity">
+                  All fields required
+                </p>
               </div>
-              <label class="form__label-rules opacity">Use at least 8 characters</label>
-              <label class="form__label" for="confirmPassword"><span class="color">></span> Confirm
-                password</label><input class="form__input" type="password" id="confirmPassword">
-              <!-- <img class="form__input-iconConfirmPassword"
-                src="./assets/images/icon-eye-off.svg" alt=""> -->
-              <div class="form-terms">
-                <div class="form__inputCheckbox" id="terms">
-                  <div class="form__inputCheckbox-Image form__inputCheckbox-Image_Hide"></div>
-                </div><label class="form__label-checkbox" for="terms">I
-                  accept the <a href="#" class="form__label-checkboxLink">Terms</a> and <a href="#"
-                    class="form__label-checkboxLink">Privacy Policy</a>.</label>
+              <div class="form-inputs">
+                <label class="form__label" for="userName">
+                  <span class="color">></span>
+                  Callsign</label
+                >
+                <input
+                  class="form__input"
+                  type="text"
+                  id="userName"
+                  placeholder="e.g. Vortex_07"
+                  autocomplete="off"
+                />
+                <label class="form__label-rules opacity"
+                  >3–20 characters: letters, numbers, _ or -</label
+                >
+                <label class="form__label" for="email"
+                  ><span class="color">></span> Email</label
+                ><input
+                  class="form__input"
+                  type="email"
+                  id="email"
+                  placeholder="you@example.com"
+                />
+                <label class="form__label" for="password">
+                  <span class="color">></span>
+                  Password </label
+                ><div class="form__inputContainer">
+                  <input class="form__input" type="password" id="password" />
+                  <img
+                    class="form__input-iconPassword"
+                    src="./assets/images/icon-eye-off.svg"
+                    alt=""
+                  />
+                </div>
+                <div class="form__input-statusPassword">
+                  <span class="form__input-statusLine"></span
+                  ><span class="form__input-statusLine"></span
+                  ><span class="form__input-statusLine"></span
+                  ><span class="form__input-statusLine"></span>
+                </div>
+                <label class="form__label-rules opacity"
+                  >Use at least 8 characters</label
+                >
+                <label class="form__label" for="confirmPassword"
+                  ><span class="color">></span> Confirm password</label
+                ><div class="form__inputContainer">
+                  <input
+                    class="form__input"
+                    type="password"
+                    id="confirmPassword"
+                  />
+                  <img
+                    class="form__input-iconConfirmPassword"
+                    src="./assets/images/icon-eye-off.svg"
+                    alt=""
+                  />
+                </div>
+                <div class="form-terms">
+                  <div class="form__inputCheckbox" id="terms">
+                    <div
+                      class="form__inputCheckbox-Image form__inputCheckbox-Image_Hide"
+                    ></div>
+                  </div>
+                  <label class="form__label-checkbox" for="terms"
+                    >I accept the
+                    <a href="#" class="form__label-checkboxLink">Terms</a> and
+                    <a href="#" class="form__label-checkboxLink"
+                      >Privacy Policy</a
+                    >.</label
+                  >
+                </div>
               </div>
-            </div>
-            <button type="submit" class="form__buttonSubmit">Initialize account</button>
-            <p class="form__login">Already an operator? <a href="#" class="form__login-link">Log in</a></p>
-            <!--
+              <button type="submit" class="form__buttonSubmit">
+                Initialize account
+              </button>
+              <p class="form__login">
+                Already an operator?
+                <a href="#" class="form__login-link">Log in</a>
+              </p>
+              <!--
             Enter a callsign
             Use at least 3 characters
             Use 20 characters or fewer
             Use letters, numbers, _ or - only
             Enter your email
             Enter a valid email, like you@example.com -->
-            <!-- Show / hide password button -->
-            <!-- At least 8 characters -->
-            <!-- Dynamic: password strength -->
-            <!-- Weak
+              <!-- Show / hide password button -->
+              <!-- At least 8 characters -->
+              <!-- Dynamic: password strength -->
+              <!-- Weak
             Fair
             Good
             Strong
             Enter a password -->
-            <!-- Show / hide password button -->
-            <!-- Confirm your password
+              <!-- Show / hide password button -->
+              <!-- Confirm your password
             Passwords don't match
             Accept the terms to continue -->
-            <!-- Loading -->
-            <!-- Transmitting_ -->
-            <!-- Sign-up form ends -->
-            <!-- Success view starts -->
-            <!-- // Handshake complete
+              <!-- Loading -->
+              <!-- Transmitting_ -->
+              <!-- Sign-up form ends -->
+              <!-- Success view starts -->
+              <!-- // Handshake complete
             Operator [callsign] provisioned . Your account is ready.
             Continue to log in
             Success view ends -->
-          </fieldset>
-        </form>
-      </section>
+            </fieldset>
+          </form>
+        </section>
 
-      <footer class="attribution">
-        Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-        Coded by <a href="#">Your Name Here</a>.
-      </footer>
+        <footer class="attribution">
+          Challenge by
+          <a href="https://www.frontendmentor.io?ref=challenge"
+            >Frontend Mentor</a
+          >. Coded by <a href="#">Your Name Here</a>.
+        </footer>
+      </div>
     </div>
-  </div>
-</body>
-
+  </body>
 </html>

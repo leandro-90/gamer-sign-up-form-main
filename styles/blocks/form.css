@@ -1,10 +1,10 @@
 .form {
   padding: 30px;
   border-color: rgba(0, 0, 0, 0.4);
-  position: relative;
   background-color: rgba(0, 0, 128, 0.247);
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .form__heading {
@@ -128,16 +128,18 @@
   opacity: 70%;
 }
 
+.form__inputContainer {
+  display: flex;
+  position: relative;
+  width: fit-content;
+  align-items: center;
+}
+
 .form__input {
   padding: 10px 10px 10px 15px;
   background-color: black;
   border-color: rgba(255, 255, 255, 0.2);
-  /* width: 100%; */
 }
-
-/* #password {
-  position: relative;
-} */
 
 .form__label-rules {
   margin-top: 10px;
@@ -149,17 +151,17 @@
   gap: 6px;
 }
 
-/* .form__input-iconPassword {
+.form__input-iconPassword {
   width: 20px;
   position: absolute;
-  transform: translate(18em, 16.5em);
-} */
+  right: 10px;
+}
 
-/* .form__input-iconConfirmPassword {
+.form__input-iconConfirmPassword {
   width: 20px;
   position: absolute;
-  transform: translate(22.5em, 24.2em);
-} */
+  right: 10px;
+}
 
 .form__input-statusLine {
   background-color: rgba(255, 255, 255, 0.4);
