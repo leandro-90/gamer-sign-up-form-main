@@ -19,15 +19,15 @@ const errorMessage = document.getElementsByClassName(
   "form__errorMessage-Validation",
 );
 
-export {assignment, buttonSubmit, checkedTerm, errorMessage, form, inputCheckBox, inputsForm, pending, readyState, statusLinePassword}
-
-console.log(readyState);
-console.log(assignment);
-console.log(pending);
-console.log(form);
-console.log(inputsForm);
-console.log(inputCheckBox);
-console.log(checkedTerm);
-console.log(buttonSubmit);
-console.log(statusLinePassword);
-console.log(errorMessage);
+export {
+  assignment,
+  buttonSubmit,
+  checkedTerm,
+  errorMessage,
+  form,
+  inputCheckBox,
+  inputsForm,
+  pending,
+  readyState,
+  statusLinePassword,
+};
