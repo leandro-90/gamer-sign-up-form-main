@@ -116,6 +116,8 @@
                   id="userName"
                   placeholder="e.g. Vortex_07"
                   autocomplete="off"
+                  maxlength="20"
+                  minlength="3"
                 />
                 <label class="form__label-rules opacity"
                   >3–20 characters: letters, numbers, _ or -</label
@@ -130,14 +132,22 @@
                 />
                 <label class="form__label" for="password">
                   <span class="color">></span>
-                  Password </label
-                ><div class="form__inputContainer">
-                  <input class="form__input" type="password" id="password" />
-                  <img
-                    class="form__input-iconPassword"
-                    src="./assets/images/icon-eye-off.svg"
-                    alt=""
+                  Password
+                </label>
+                <div class="form__inputContainer">
+                  <input
+                    class="form__input"
+                    type="password"
+                    id="password"
+                    minlength="8"
                   />
+                  <a href="#">
+                    <img
+                      class="form__input-iconPassword"
+                      src="./assets/images/icon-eye-off.svg"
+                      alt=""
+                    />
+                  </a>
                 </div>
                 <div class="form__input-statusPassword">
                   <span class="form__input-statusLine"></span
@@ -150,17 +160,21 @@
                 >
                 <label class="form__label" for="confirmPassword"
                   ><span class="color">></span> Confirm password</label
-                ><div class="form__inputContainer">
+                >
+                <div class="form__inputContainer">
                   <input
                     class="form__input"
                     type="password"
                     id="confirmPassword"
+                    minlength="8"
                   />
-                  <img
-                    class="form__input-iconConfirmPassword"
-                    src="./assets/images/icon-eye-off.svg"
-                    alt=""
-                  />
+                  <a href="#">
+                    <img
+                      class="form__input-iconConfirmPassword"
+                      src="./assets/images/icon-eye-off.svg"
+                      alt=""
+                    />
+                  </a>
                 </div>
                 <div class="form-terms">
                   <div class="form__inputCheckbox" id="terms">
