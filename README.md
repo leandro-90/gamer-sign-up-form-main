@@ -1,46 +1,153 @@
-# NEONCORE | Formulário de Cadastro Gamer
+# NEONCORE | Gamer sign-up form
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000000)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000000)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Normalize.css](https://img.shields.io/badge/Normalize.css-8.0.1-1572B6?logo=css3&logoColor=white)](https://necolas.github.io/normalize.css/)
+[![Prettier](https://img.shields.io/badge/Prettier-3.10.2-1A2B34?logo=prettier&logoColor=F7BA3E)](https://prettier.io/)
+[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)](#status-do-projeto)
 
-Interface responsiva de cadastro para o universo NEONCORE, desenvolvida a partir do desafio de frontend **Gamer sign-up form**.
+Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Status do projeto: em desenvolvimento.** A interface visual está sendo construída e as funcionalidades interativas ainda estão sendo implementadas.
+## Sumário
 
-## Sobre o projeto
+- [Visão geral](#visão-geral)
+- [Prévia](#prévia)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias utilizadas](#tecnologias-utilizadas)
+- [Estrutura detalhada do projeto](#estrutura-detalhada-do-projeto)
+- [Arquitetura e organização dos estilos](#arquitetura-e-organização-dos-estilos)
+- [Como executar](#como-executar)
+- [Comandos disponíveis](#comandos-disponíveis)
+- [Requisitos do desafio](#requisitos-do-desafio)
+- [Responsividade](#responsividade)
+- [Acessibilidade](#acessibilidade)
+- [Status do projeto](#status-do-projeto)
+- [Autor](#autor)
+- [Licença e créditos](#licença-e-créditos)
 
-O projeto apresenta um formulário de criação de conta para uma rede de jogos competitivos. A experiência foi planejada para incluir validação de campos, medição da força da senha, controle de visibilidade da senha, estados de envio e feedback acessível.
+## Visão geral
 
-Esta versao utiliza tecnologias web nativas, sem frameworks ou bibliotecas de interface.
+A interface contém um cabeçalho com identidade da marca, um painel com o status do operador e um formulário com:
 
-## Funcionalidades planejadas
+- Callsign
+- E-mail
+- Senha
+- Confirmação de senha
+- Aceite dos termos e da política de privacidade
+- Botão de inicialização da conta
+- Links de termos, política e login
 
-- Validação de callsign, e-mail, senha e confirmação
-- Indicador de força da senha
-- Alternância para mostrar ou ocultar senhas
-- Estados de foco, erro, preenchimento, envio e sucesso
-- Mensagens associadas aos campos para tecnologias assistivas
-- Navegação por teclado
-- Layout responsivo para dispositivos móveis e desktop
+O layout foi construído com HTML semântico, CSS modular e recursos locais. A lógica JavaScript ainda está reservada no arquivo `script/script.js` e não foi implementada nesta etapa.
 
-## Tecnologias
+## Prévia
 
-- HTML5 semântico
-- CSS3
-- JavaScript
-- Normalize.css
-- Orbitron e JetBrains Mono
+![Prévia da interface NEONCORE](./design/preview.jpg)
 
-## Estrutura do projeto
+A pasta `design/` contém os layouts de referência desktop e mobile, além das imagens dos estados de erro, preenchimento, foco, hover, visibilidade da senha, força da senha, envio e sucesso.
+
+## Funcionalidades
+
+### Implementadas
+
+- Estrutura da página em HTML5
+- Cabeçalho com logotipo, título e subtítulo
+- Painel lateral de status do operador
+- Quatro campos de entrada e uma caixa de aceite
+- Regras HTML mínimas para callsign, e-mail e senhas
+- Limites de 3 a 20 caracteres para o callsign
+- Requisitos mínimos de 8 caracteres nos campos de senha
+- Estados visuais de foco e hover
+- Marcação visual do campo ativo
+- Botão de envio com estilo de destaque verde-limão
+- Contorno decorativo e marcador lateral verde nos quatro cantos do formulário
+- Medidor visual de quatro linhas para a força da senha
+- Layout responsivo em largura reduzida
+- Fontes Orbitron e JetBrains Mono servidas localmente
+- Ícones SVG e favicon para a identidade da interface
+- Normalize.css para padronização entre navegadores
+- Configuração do Prettier no diretório do projeto
+
+### Planejadas
+
+- Validação do callsign
+- Validação de formato de e-mail
+- Validação da confirmação de senha
+- Validação do aceite dos termos
+- Feedback visual e textual de erros
+- Medidor real de força da senha
+- Atualização dinâmica do painel “Operator ID”
+- Alternância entre senha visível e ocultada
+- Estados de carregamento e envio
+- Mensagem de cadastro concluído
+- Navegação completa por teclado
+- Associação das mensagens de erro à tecnologia assistiva
+- Testes de acessibilidade
+
+## Tecnologias utilizadas
+
+### Desenvolvimento da interface
+
+| Tecnologia | Versão/configuração | Uso no projeto |
+| --- | --- | --- |
+| HTML5 | HTML semântico | Estrutura da página, campos, rótulos e formulário |
+| CSS3 | Regras nativas | Layout, tipografia, cores, estados e responsividade |
+| JavaScript | Arquivo reservado em `script/script.js` | Interações futuras do formulário |
+| Normalize.css | 8.0.1 | Normalização de estilos entre navegadores |
+
+### CSS
+
+O projeto utiliza recursos nativos de CSS, incluindo:
+
+- Flexbox
+- Variáveis CSS em `styles/style.css`
+- Classes com nomenclatura inspirada em BEM
+- Estados `:hover` e `:focus`
+- Media query para alterações em telas menores
+- Posicionamento absoluto para cantos decorativos e ícones
+- Importação modular por meio de `@import`
+
+### Fontes
+
+| Fonte | Peso | Uso |
+| --- | --- | --- |
+| Orbitron | 800 | Título, identificadores e elementos da interface |
+| JetBrains Mono | 400 e 700 disponíveis | Rótulos, campos, instruções e textos monoespaçados |
+
+Os arquivos das fontes estão armazenados localmente em `assets/fonts/`, em formato TTF, com licenças OFL.
+
+### Ferramentas e gerenciamento
+
+| Tecnologia | Versão | Uso |
+| --- | --- | --- |
+| npm | Gerenciador baseado no `package.json` | Instalação e gerenciamento das dependências |
+| Prettier | 3.10.2 | Formatação de HTML, CSS e JavaScript |
+| EditorConfig | 4.0.3 | Suporte à padronização de estilo do editor |
+| Git | Controle de versão | Histórico e gerenciamento de alterações |
+| GitHub | Repositório remoto | Hospedagem e compartilhamento do código |
+| Python `http.server` | Opcional | Servidor local para visualização |
+
+### Dependências declaradas
+
+O `package.json` principal declara:
+
+- `editorconfig: ^4.0.3`
+- `prettier: ^3.10.2`
+
+A pasta `vendor/` possui uma instalação separada de `normalize.css` na versão `^8.0.1`.
+
+## Estrutura detalhada do projeto
 
 ```text
 gamer-sign-up-form-main/
 ├── .gitignore
-├── index.html
+├── .prettierignore
+├── .prettierrc
 ├── README.md
-├── README-PROFISSIONAL.md
+├── README-INSTRUÇÕES.md
+├── index.html
+├── package.json
+├── package-lock.json
 ├── assets/
 │   ├── fonts/
 │   │   ├── font.css
@@ -97,95 +204,193 @@ gamer-sign-up-form-main/
 │   ├── style.css
 │   └── blocks/
 │       ├── footer.css
+│       ├── form-Read-State.css
+│       ├── form.css
 │       ├── header.css
-│       └── page.css
+│       ├── page.css
+│       └── responsive.css
 └── vendor/
     ├── package.json
     ├── package-lock.json
     └── node_modules/
-        ├── .package-lock.json
         └── normalize.css/
-            ├── CHANGELOG.md
-            ├── LICENSE.md
-            ├── README.md
-            ├── normalize.css
-            └── package.json
 ```
 
-### Descrição das principais áreas
+### Principais arquivos
 
-- `index.html`: contém a estrutura semântica da página, o cabeçalho, os estados preparados para o formulário e o rodapé.
-- `script/script.js`: reserva a lógica JavaScript para validação, força da senha, visibilidade dos campos, envio e feedback ao usuário.
-- `imports/import.css`: concentra os imports dos estilos, fontes e da biblioteca Normalize.css.
-- `styles/style.css`: arquivo principal existente para estilos globais ou extensões futuras.
-- `styles/blocks/page.css`: estilos gerais do corpo da página.
-- `styles/blocks/header.css`: estilos da marca, título e subtítulo do cabeçalho.
-- `styles/blocks/footer.css`: estilos do rodapé e dos links de atribuição.
-- `assets/fonts/font.css`: define as fontes locais Orbitron e JetBrains Mono.
-- `assets/fonts/jetbrains-mono/`: arquivos de licença, variável e estilos estáticos da fonte JetBrains Mono.
-- `assets/fonts/orbitron/`: arquivos de licença, variável e estilos estáticos da fonte Orbitron.
-- `assets/images/`: favicon, logotipo, padrão visual e ícones dos estados da interface.
-- `design/`: capturas dos layouts desktop, mobile e estados ativos utilizados como referência.
-- `documents/style-guide.md`: cores, tipografia, espaçamento, acessibilidade e especificações visuais.
-- `documents/README-template.md`: modelo de documentação baseado no desafio do Frontend Mentor.
-- `documents/checklist.md`: lista de requisitos funcionais e de interface.
-- `documents/AGENTS.md`: orientações de atuação e prioridades para apoio ao desenvolvimento.
-- `documents/CLAUDE.md`: instruções adicionais de contexto para agentes de desenvolvimento.
-- `vendor/package.json`: declaração da dependência Normalize.css.
-- `vendor/package-lock.json`: versões exatas e metadados da árvore de dependências.
-- `vendor/node_modules/normalize.css/`: implementação e arquivos de documentação da Normalize.css.
-- `.gitignore`: regras de arquivos e diretórios ignorados pelo Git.
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [index.html](./index.html) | Estrutura da página, cabeçalho, painel do operador e formulário |
+| [imports/import.css](./imports/import.css) | Entrada que importa Normalize.css, estilos, fontes e responsividade |
+| [styles/style.css](./styles/style.css) | Variáveis globais e classes utilitárias |
+| [styles/blocks/page.css](./styles/blocks/page.css) | Fundo preto, distribuição geral e espaçamento da página |
+| [styles/blocks/header.css](./styles/blocks/header.css) | Título, subtítulo e tipografia do cabeçalho |
+| [styles/blocks/form.css](./styles/blocks/form.css) | Campos, checkbox, bordas decorativas, botões e estados do formulário |
+| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css) | Painel lateral de status do operador |
+| [styles/blocks/responsive.css](./styles/blocks/responsive.css) | Adaptação do layout para telas menores |
+| [styles/blocks/footer.css](./styles/blocks/footer.css) | Estilos do rodapé de atribuição |
+| [assets/fonts/font.css](./assets/fonts/font.css) | Declaração das fontes locais |
+| [script/script.js](./script/script.js) | Reservado para validação e interações; atualmente vazio |
+| [.prettierrc](./.prettierrc) | Configuração vazia do Prettier, que utiliza seus padrões |
+| [.prettierignore](./.prettierignore) | Arquivo vazio atualmente reservado para exclusões de formatação |
+| [.gitignore](./.gitignore) | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
+| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md) | Enunciado traduzido e especificações do desafio |
+| [documents/style-guide.md](./documents/style-guide.md) | Cores, tipografia, espaçamento e orientação de acessibilidade |
+| [documents/checklist.md](./documents/checklist.md) | Checklist funcional do desafio |
 
-## Autor
+## Arquitetura e organização dos estilos
 
-- **Leandro Ferreira**
-- LinkedIn: [linkedin.com/in/leandro-ferreira-65012844a](https://www.linkedin.com/in/leandro-ferreira-65012844a/)
-- Discord: `leandro_f.98`
+A folha principal é `imports/import.css`, que organiza a carga das dependências e dos blocos na seguinte ordem:
+
+1. Normalize.css
+2. Estilos globais
+3. Rodapé
+4. Estrutura da página
+5. Cabeçalho
+6. Painel do operador
+7. Formulário
+8. Fontes
+9. Responsividade
+
+As classes são agrupadas por área da interface e reutilizam variáveis e classes utilitárias, como `--limeGreen-color`, `.opacity`, `.upperCase` e `.color`.
 
 ## Como executar
 
-Nao e necessario instalar dependencias para visualizar a pagina principal.
+Não é necessário usar um framework ou instalar uma dependência para visualizar a interface atual.
 
-1. Clone o repositorio:
+### Abrir diretamente
+
+1. Clone o repositório:
 
 ```bash
 git clone https://github.com/leandro-90/gamer-sign-up-form-main.git
 cd gamer-sign-up-form-main
 ```
 
-2. Abra o arquivo `index.html` diretamente no navegador ou execute um servidor local:
+2. Abra [index.html](./index.html) no navegador.
+
+### Executar com servidor local
+
+Com Python disponível:
 
 ```bash
 python -m http.server 5500
 ```
 
-3. Acesse `http://localhost:5500`.
+Em seguida, acesse:
+
+```text
+http://localhost:5500
+```
+
+### Instalar ferramentas de desenvolvimento
+
+```bash
+npm install
+```
+
+Isso instala as dependências declaradas no diretório principal, incluindo Prettier e EditorConfig.
+
+## Comandos disponíveis
+
+Não há scripts definidos em `package.json`.
+
+Exemplo de formatação com o binário local do Prettier:
+
+```bash
+npx prettier --write index.html styles imports script assets/fonts/font.css
+```
+
+Exemplo para verificar arquivos sem alterar o conteúdo:
+
+```bash
+npx prettier --check index.html styles imports script assets/fonts/font.css
+```
+
+## Requisitos do desafio
+
+O desafio exige que os usuários possam:
+
+- Preencher callsign, e-mail, senha, confirmação e termos
+- Receber validação para campos vazios ou incorretos
+- Usar callsigns com 3 a 20 caracteres válidos
+- Permitir apenas letras, números, `_` e `-` no callsign
+- Validar o formato do e-mail
+- Exigir pelo menos 8 caracteres na senha
+- Confirmar que as duas senhas são iguais
+- Exibir ou ocultar ambas as senhas
+- Visualizar a força da senha enquanto ela é digitada
+- Ver um estado de carregamento durante o envio
+- Ver uma mensagem de sucesso após o envio válido
+- Navegar usando apenas o teclado
+- Receber anúncios adequados em leitores de tela
+- Visualizar estados de foco e hover
+- Adaptar o layout a diferentes tamanhos de tela
+
+### Regras previstas para a força da senha
+
+- Menos de 8 caracteres: fraca
+- 8 caracteres ou mais: atribuição de pontos por complexidade
+- Pontuação máxima: 4
+- 1 ponto: fraca
+- 2 pontos: razoável
+- 3 pontos: boa
+- 4 pontos: forte
+- Apenas o mínimo de 8 caracteres é obrigatório para validação
+
+## Responsividade
+
+A media query principal é aplicada abaixo de `1037px` e:
+
+- Remove a distribuição lado a lado da página
+- Faz o bloco principal ocupar toda a largura
+- Faz o bloco do formulário ocupar toda a largura
+- Adiciona espaçamento inferior ao bloco do cabeçalho/painel
+
+A implementação atual está preparada para adaptar o layout, mas ainda pode exigir ajustes visuais maiores em mobile para atingir todos os estados apresentados nas referências.
 
 ## Acessibilidade
 
-O desenvolvimento considera boas práticas de acessibilidade, incluindo:
+A estrutura já utiliza rótulos associados aos campos e navegação nativa do navegador. Os próximos passos devem incluir:
 
-- Estrutura semântica
-- Navegação por teclado
-- Estados visuais de foco
-- Associacao de mensagens de erro aos campos
-- Anuncios de validacao e sucesso para leitores de tela
+- Mensagens de erro ligadas aos campos com `aria-describedby`
+- Uso consistente de `aria-invalid`
+- Anúncio da quantidade de campos com erro no envio
+- Foco no primeiro campo inválido
+- Foco no título da mensagem de sucesso
+- Botões acessíveis para mostrar e ocultar a senha
+- Áreas dinâmicas com `aria-live` quando necessário
+- Verificação completa por teclado
+- Preferência por movimento reduzido em futuras animações
 
-## Status de desenvolvimento
+## Status do projeto
 
-| Área | Status |
+| Área | Status atual |
 | --- | --- |
-| Estrutura HTML | Em andamento |
-| Estilos responsivos | Em andamento |
-| Validacao JavaScript | Planejada |
-| Medidor de força da senha | Planejado |
-| Estados de envio e sucesso | Planejados |
-| Testes de acessibilidade | Planejados |
+| Estrutura HTML | Implementada |
+| Estilos desktop | Implementados |
+| Estilos mobile/responsivos | Em andamento |
+| Estilos de foco e hover | Implementados parcialmente |
+| Estrutura do painel do operador | Implementada |
+| Validação JavaScript | Não implementada |
+| Medidor de força da senha | Não implementado |
+| Mostrar/ocultar senha | Não implementado |
+| Estado de envio | Não implementado |
+| Mensagem de sucesso | Não implementada |
+| Acessibilidade dinâmica | Não implementada |
+| Testes automatizados | Não configurados |
 
-## Referencias visuais
+## Autor
 
-As referencias em `design/` apresentam os estados desktop, mobile e estados interativos esperados. As especificacoes de cores, tipografia e espacamento estao reunidas em [documents/style-guide.md](./documents/style-guide.md).
+- **Leandro Ferreira**
+- GitHub: [@leandro-90](https://github.com/leandro-90)
+- LinkedIn: [Leandro Ferreira](https://www.linkedin.com/in/leandro-ferreira-65012844a/)
+- Discord: `leandro_f.98`
 
-## Licenca
+## Licença e créditos
 
-Este projeto foi criado para fins educacionais como parte de um desafio de frontend. O desafio original pertence ao Frontend Mentor.
+Este projeto foi criado para fins educacionais como parte de um desafio de frontend.
+
+- O design e o desafio pertencem ao [Frontend Mentor](https://www.frontendmentor.io/)
+- NEONCORE é o nome fictício utilizado na proposta visual
+- Orbitron e JetBrains Mono são distribuídas com licenças abertas presentes na pasta de fontes
