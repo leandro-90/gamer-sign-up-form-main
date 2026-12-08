@@ -83,7 +83,7 @@
   width: 1px;
 }
 
-.form-inputs {
+.form__inputs {
   display: flex;
   flex-direction: column;
   font-family: "jetbrains";
@@ -216,8 +216,18 @@
 
 .form__buttonSubmit:hover {
   background-color: white;
-  color: black;
+  font-weight: 800;
   box-shadow: #bff538 5px 5px;
+}
+
+.form__buttonSubmit-disabled {
+  width: 100%;
+  padding: 15px;
+  margin: 20px 0;
+  font-family: "jetbrains";
+  text-transform: uppercase;
+  font-size: 0.9em;
+  background-color: hsla(77, 90%, 59%, 0.7);
 }
 
 .form__login {

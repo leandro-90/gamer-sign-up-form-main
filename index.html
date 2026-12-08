@@ -38,34 +38,34 @@
         <section class="form-Read-State upperCase">
           <div class="form-Read-State__operatorID opacity">
             <p>Operator ID</p>
-            <p>0 / 5 ready</p>
+            <p class="form-Read-State__readyState">0 / 5 ready</p>
           </div>
           <p class="form-Read-State__unassigned">Unassigned</p>
           <ul class="form-Read-State__list opacity">
             <span class="form-Read-State__list-item">
               <li>Callsign</li>
               <p class="form-Read-state__line-item"></p>
-              <li>Pending</li>
+              <li class="form-Read-State__pending">Pending</li>
             </span>
             <span class="form-Read-State__list-item">
               <li>Email</li>
               <p class="form-Read-state__line-item"></p>
-              <li>Pending</li>
+              <li class="form-Read-State__pending">Pending</li>
             </span>
             <span class="form-Read-State__list-item">
               <li>Password</li>
               <p class="form-Read-state__line-item"></p>
-              <li>Pending</li>
+              <li class="form-Read-State__pending">Pending</li>
             </span>
             <span class="form-Read-State__list-item">
               <li>Confirm</li>
               <p class="form-Read-state__line-item"></p>
-              <li>Pending</li>
+              <li class="form-Read-State__pending">Pending</li>
             </span>
             <span class="form-Read-State__list-item">
               <li>Terms</li>
               <p class="form-Read-state__line-item"></p>
-              <li>Required</li>
+              <li class="form-Read-State__pending">Required</li>
             </span>
             <!-- Dynamic: row statuses -->
             <!-- <li class="form-Read-State__list-item itemHide">OK</li>
@@ -115,7 +115,7 @@
                   All fields required
                 </p>
               </div>
-              <div class="form-inputs">
+              <div class="form__inputs">
                 <label class="form__label" for="userName">
                   <span class="color">></span>
                   Callsign</label
@@ -129,7 +129,8 @@
                   maxlength="20"
                   minlength="3"
                 />
-                <label class="form__label-rules opacity"
+                <label
+                  class="form__label-rules opacity form__errorMessage-Validation"
                   >3–20 characters: letters, numbers, _ or -</label
                 >
                 <label class="form__label" for="email"
@@ -140,6 +141,7 @@
                   id="email"
                   placeholder="you@example.com"
                 />
+                <span class="form__errorMessage-Validation"></span>
                 <label class="form__label" for="password">
                   <span class="color">></span>
                   Password
@@ -165,7 +167,8 @@
                   ><span class="form__input-statusLine"></span
                   ><span class="form__input-statusLine"></span>
                 </div>
-                <label class="form__label-rules opacity"
+                <label
+                  class="form__label-rules opacity form__errorMessage-Validation"
                   >Use at least 8 characters</label
                 >
                 <label class="form__label" for="confirmPassword"
@@ -186,6 +189,7 @@
                     />
                   </a>
                 </div>
+                <span class="form__errorMessage-Validation"></span>
                 <div class="form-terms">
                   <div class="form__inputCheckbox" id="terms">
                     <div
@@ -200,8 +204,13 @@
                     >.</label
                   >
                 </div>
+                <span class="form__errorMessage-Validation"></span>
               </div>
-              <button type="submit" class="form__buttonSubmit">
+              <button
+                type="submit"
+                class="form__buttonSubmit-disabled"
+                disabled
+              >
                 Initialize account
               </button>
               <p class="form__login">
@@ -243,9 +252,15 @@
           Challenge by
           <a href="https://www.frontendmentor.io?ref=challenge"
             >Frontend Mentor</a
-          >. Coded by <a href="#">Your Name Here</a>.
+          >. Coded by
+          <a href="#"
+            ><a href="https://github.com/leandro-90" target="_blank"
+              >Leandro Ferreira</a
+            ></a
+          >.
         </footer>
       </div>
     </div>
+    <script type="module" src="./script/script.js"></script>
   </body>
 </html>

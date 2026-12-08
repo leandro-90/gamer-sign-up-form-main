@@ -1,5 +1,5 @@
 :root {
-  --limeGreen-color: #BFF538;
+  --limeGreen-color: #bff538;
 }
 
 .opacity {
@@ -22,4 +22,15 @@
 
 .color {
   color: var(--limeGreen-color);
+}
+
+@media screen and (max-width: 1037px) {
+  .first-block {
+    width: 100%;
+    margin-bottom: 50px;
+  }
+
+  .secund-block {
+    width: 100%;
+  }
 }

@@ -5,3 +5,9 @@
   padding: 3% 4%;
   gap: 7%;
 }
+
+@media screen and (max-width: 1037px) {
+  .page {
+    display: block;
+  }
+}
