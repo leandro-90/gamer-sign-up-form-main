@@ -38,3 +38,9 @@ npm-debug.log*
 *.pem
 .DS_Store
 Thumbs.db
+
+# files README
+README-INTRUÇÕES.md
+
+# folders
+/documents
