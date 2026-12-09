@@ -168,18 +168,17 @@
   gap: 6px;
 }
 
-.form__input-iconPassword {
+.form__input-iconPassword,
+.form__input-iconConfirmPassword {
   width: 20px;
   position: absolute;
   top: 10px;
   right: 12px;
 }
 
-.form__input-iconConfirmPassword {
-  width: 20px;
-  position: absolute;
-  top: 10px;
-  right: 12px;
+.form__input-iconPassword:hover,
+.form__input-iconConfirmPassword:hover {
+  cursor: pointer;
 }
 
 .form__input-statusLine {
@@ -234,4 +233,12 @@
   font-family: "jetbrains";
   font-size: 0.8em;
   margin: 0 auto;
+}
+
+.form__icon-EyePasswordShow {
+  display: block;
+}
+
+.form__icon-EyePasswordHide {
+  display: none;
 }

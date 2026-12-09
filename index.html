@@ -81,7 +81,7 @@
     </div>
     <div class="secund-block">
       <section>
-        <form class="form-nexus">
+        <form class="form-nexus" novalidate>
           <fieldset class="form">
             <!-- Blocos laterais de canto do formulário. -->
             <div
@@ -152,13 +152,16 @@
                   id="password"
                   minlength="8"
                 />
-                <a href="#">
+                <div class="form__eyeContainer">
                   <img
-                    class="form__input-iconPassword"
+                    class="form__input-iconPassword form__icon-EyePasswordClosed"
                     src="./assets/images/icon-eye-off.svg"
                     alt=""
+                  /><img
+                    src="./assets/images/icon-eye.svg"
+                    class="form__input-iconConfirmPassword form__icon-EyePasswordOpend form__icon-EyePasswordHide"
                   />
-                </a>
+                </div>
               </div>
               <div class="form__input-statusPassword">
                 <span class="form__input-statusLine"></span
@@ -180,13 +183,17 @@
                   id="confirmPassword"
                   minlength="8"
                 />
-                <a href="#">
+                <div href="#" class="form__eyeContainer">
                   <img
-                    class="form__input-iconConfirmPassword"
+                    class="form__input-iconConfirmPassword form__icon-EyePasswordClosed"
                     src="./assets/images/icon-eye-off.svg"
                     alt=""
                   />
-                </a>
+                  <img
+                    src="./assets/images/icon-eye.svg"
+                    class="form__input-iconConfirmPassword form__icon-EyePasswordOpend form__icon-EyePasswordHide"
+                  />
+                </div>
               </div>
               <span class="form__errorMessage-Validation"></span>
               <div class="form-terms">

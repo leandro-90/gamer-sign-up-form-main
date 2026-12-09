@@ -1,4 +1,4 @@
-@import url("../vendor/node_modules/normalize.css/normalize.css");
+@import url("../node_modules/normalize.css/normalize.css");
 @import url("../styles/style.css");
 @import url("../styles/blocks/footer.css");
 @import url("../styles/blocks/page.css");

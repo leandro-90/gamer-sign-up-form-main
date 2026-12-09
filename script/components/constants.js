@@ -18,6 +18,7 @@ const statusLinePassword = document.getElementsByClassName(
 const errorMessage = document.getElementsByClassName(
   "form__errorMessage-Validation",
 );
+const eyeContainer = document.getElementsByClassName("form__eyeContainer");
 
 export {
   assignment,
@@ -30,4 +31,5 @@ export {
   pending,
   readyState,
   statusLinePassword,
+  eyeContainer,
 };
