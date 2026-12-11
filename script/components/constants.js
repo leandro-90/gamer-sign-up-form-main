@@ -11,12 +11,12 @@ const statusLinePassword = form.getElementsByClassName(
 );
 const inputs = [...form.getElementsByClassName("form__input")];
 const inputCheckBox = form.getElementsByClassName("form__inputCheckbox")[0];
-const formItems = [...inputs, inputCheckBox];
+const error = form.getElementsByClassName("form__error");
+const formItems = [...inputs, inputCheckBox, ...error];
 const checkedTerm = form.getElementsByClassName("form__inputCheckbox-Image")[0];
 const submitButton = form.getElementsByClassName(
   "form__buttonSubmit-disabled",
 )[0];
-
 const eyeContainer = form.getElementsByClassName("form__eyeContainer");
 
 export {

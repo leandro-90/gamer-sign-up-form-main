@@ -148,7 +148,7 @@
   border: red solid;
 }
 
-.form__errorMessage {
+.form__error {
   color: red;
   opacity: 100%;
 }

@@ -127,7 +127,9 @@
                 maxlength="20"
                 minlength="3"
               />
-              <label class="form__label-rules opacity form__errorMessage"
+              <label
+                class="form__label-rules opacity form__error"
+                id="errorMessage-userName"
                 >3–20 characters: letters, numbers, _ or -</label
               >
               <label class="form__label" for="email"
@@ -138,7 +140,7 @@
                 id="email"
                 placeholder="you@example.com"
               />
-              <span class="form__errorMessage"></span>
+              <span class="form__error" id="errorMessage-email"></span>
               <label class="form__label" for="password">
                 <span class="color">></span>
                 Password
@@ -170,7 +172,9 @@
                 ><span class="form__input-statusLine"></span
                 ><span class="form__input-statusLine"></span>
               </div>
-              <label class="form__label-rules opacity form__errorMessage"
+              <label
+                class="form__label-rules opacity form__error"
+                id="errorMessage-password"
                 >Use at least 8 characters</label
               >
               <label class="form__label" for="confirmPassword"
@@ -195,10 +199,16 @@
                   />
                 </div>
               </div>
-              <span class="form__errorMessage"></span>
+              <span
+                class="form__error"
+                id="errorMessage-confirmPassword"
+              ></span>
               <div class="form-terms">
                 <input class="form__inputCheckbox" type="checkbox" id="terms" />
-                <label class="form__label-checkbox" for="terms"
+                <label
+                  class="form__label-checkbox"
+                  for="terms"
+                  id="errorMessage-terms"
                   >I accept the
                   <a href="#" class="form__label-checkboxLink">Terms</a> and
                   <a href="#" class="form__label-checkboxLink">Privacy Policy</a

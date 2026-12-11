@@ -2,25 +2,38 @@ import { formItems, submitButton } from "./Constants.js";
 
 function inputValidator() {
   formItems.forEach((item) => {
-    if (item.classList.value === "form__input") {
-      item.addEventListener("input", () => {
-        if (item.checkValidity()) {
-          item.classList.remove("form__input_invalid");
-          item.classList.remove("form__errorMessage-Validation");
+    const errorMessage = document.querySelector(`#errorMessage-${item.id}`);
+    if (item.classList.contains("form__input")) {
+      const input = item;
+      input.addEventListener("input", () => {
+        if (input.checkValidity()) {
+          input.classList.remove("form__input_invalid");
+          errorMessage.classList.remove("form__error");
+          errorMessage.textContent = "";
         } else {
-          item.classList.add("form__input_invalid");
+          input.classList.add("form__input_invalid");
+          errorMessage.classList.add("form__error");
+          errorMessage.textContent = input.validationMessage;
         }
-        if (item.value === "") {
-          item.classList.remove("form__input_invalid");
-          item.classList.remove("form__errorMessage-Validation");
+        if (input.value === "") {
+          input.classList.add("form__input_invalid");
+          errorMessage.classList.add("form__error");
         }
       });
     }
-    if (item.classList.value === "form__errorMessage") {
-      console.log(item);
-      if (item.value === "") {
-        item.classList.remove("form__errorMessage");
-      }
+    if (item.classList.contains("form__error")) {
+      const errorMessage = item;
+      errorMessage.classList.remove("form__error");
+    }
+    if (item.classList.contains("form__inputCheckbox")) {
+      const inputTerm = item;
+      inputTerm.addEventListener("click", () => {
+        if (inputTerm.checked) {
+          inputTerm.setAttribute("checked", "");
+        } else {
+          inputTerm.removeAttribute("checked", "");
+        }
+      });
     }
   });
 }

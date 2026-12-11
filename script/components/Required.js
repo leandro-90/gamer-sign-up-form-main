@@ -1,7 +1,9 @@
 import { formItems } from "./Constants.js";
 
 export function inputAddRequired() {
-  formItems.forEach((input) => {
-    input.setAttribute("required", "");
+  formItems.forEach((item) => {
+    if (item.classList.contains("form__input")) {
+      item.setAttribute("required", "");
+    }
   });
 }
