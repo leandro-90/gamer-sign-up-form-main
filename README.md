@@ -38,7 +38,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. A lógica JavaScript ainda está reservada no arquivo `script/script.js` e não foi implementada nesta etapa.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação e alternância visual dos ícones de senha.
 
 ## Prévia
 
@@ -67,17 +67,20 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Ícones SVG e favicon para a identidade da interface
 - Normalize.css para padronização entre navegadores
 - Configuração do Prettier no diretório do projeto
+- Aplicação dinâmica do atributo `required` aos campos
+- Validação nativa básica de campos durante a digitação
+- Alternância visual dos ícones para mostrar/ocultar senha
 
 ### Planejadas
 
-- Validação do callsign
-- Validação de formato de e-mail
+- Validação personalizada do callsign
+- Feedback textual para formato de e-mail inválido
 - Validação da confirmação de senha
 - Validação do aceite dos termos
 - Feedback visual e textual de erros
 - Medidor real de força da senha
 - Atualização dinâmica do painel “Operator ID”
-- Alternância entre senha visível e ocultada
+- Alternância completa entre senha visível e ocultada
 - Estados de carregamento e envio
 - Mensagem de cadastro concluído
 - Navegação completa por teclado
@@ -88,12 +91,12 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 
 ### Desenvolvimento da interface
 
-| Tecnologia | Versão/configuração | Uso no projeto |
-| --- | --- | --- |
-| HTML5 | HTML semântico | Estrutura da página, campos, rótulos e formulário |
-| CSS3 | Regras nativas | Layout, tipografia, cores, estados e responsividade |
-| JavaScript | Arquivo reservado em `script/script.js` | Interações futuras do formulário |
-| Normalize.css | 8.0.1 | Normalização de estilos entre navegadores |
+| Tecnologia    | Versão/configuração | Uso no projeto                                                        |
+| ------------- | ------------------- | --------------------------------------------------------------------- |
+| HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário                     |
+| CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade                   |
+| JavaScript    | Módulos ES          | Campos obrigatórios, validação básica e alternância visual dos ícones |
+| Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                             |
 
 ### CSS
 
@@ -109,23 +112,23 @@ O projeto utiliza recursos nativos de CSS, incluindo:
 
 ### Fontes
 
-| Fonte | Peso | Uso |
-| --- | --- | --- |
-| Orbitron | 800 | Título, identificadores e elementos da interface |
+| Fonte          | Peso                  | Uso                                                |
+| -------------- | --------------------- | -------------------------------------------------- |
+| Orbitron       | 800                   | Título, identificadores e elementos da interface   |
 | JetBrains Mono | 400 e 700 disponíveis | Rótulos, campos, instruções e textos monoespaçados |
 
 Os arquivos das fontes estão armazenados localmente em `assets/fonts/`, em formato TTF, com licenças OFL.
 
 ### Ferramentas e gerenciamento
 
-| Tecnologia | Versão | Uso |
-| --- | --- | --- |
-| npm | Gerenciador baseado no `package.json` | Instalação e gerenciamento das dependências |
-| Prettier | 3.10.2 | Formatação de HTML, CSS e JavaScript |
-| EditorConfig | 4.0.3 | Suporte à padronização de estilo do editor |
-| Git | Controle de versão | Histórico e gerenciamento de alterações |
-| GitHub | Repositório remoto | Hospedagem e compartilhamento do código |
-| Python `http.server` | Opcional | Servidor local para visualização |
+| Tecnologia           | Versão                                | Uso                                         |
+| -------------------- | ------------------------------------- | ------------------------------------------- |
+| npm                  | Gerenciador baseado no `package.json` | Instalação e gerenciamento das dependências |
+| Prettier             | 3.10.2                                | Formatação de HTML, CSS e JavaScript        |
+| EditorConfig         | 4.0.3                                 | Suporte à padronização de estilo do editor  |
+| Git                  | Controle de versão                    | Histórico e gerenciamento de alterações     |
+| GitHub               | Repositório remoto                    | Hospedagem e compartilhamento do código     |
+| Python `http.server` | Opcional                              | Servidor local para visualização            |
 
 ### Dependências declaradas
 
@@ -134,7 +137,7 @@ O `package.json` principal declara:
 - `editorconfig: ^4.0.3`
 - `prettier: ^3.10.2`
 
-A pasta `vendor/` possui uma instalação separada de `normalize.css` na versão `^8.0.1`.
+O `normalize.css` na versão `8.0.1` é importado de `node_modules`, mas não está declarado no `package.json` nem no `package-lock.json` do projeto.
 
 ## Estrutura detalhada do projeto
 
@@ -196,51 +199,51 @@ gamer-sign-up-form-main/
 │   ├── README-template.md
 │   ├── checklist.md
 │   └── style-guide.md
-├── imports/
-│   └── import.css
 ├── script/
+│   ├── components/
+│   │   ├── Constants.js
+│   │   ├── Eyes.js
+│   │   └── Required.js
 │   └── script.js
-├── styles/
-│   ├── style.css
-│   └── blocks/
-│       ├── footer.css
-│       ├── form-Read-State.css
-│       ├── form.css
-│       ├── header.css
-│       ├── page.css
-│       └── responsive.css
-└── vendor/
-    ├── package.json
-    ├── package-lock.json
-    └── node_modules/
-        └── normalize.css/
+└── styles/
+    ├── style.css
+    ├── blocks/
+    │   ├── footer.css
+    │   ├── form-Read-State.css
+    │   ├── form.css
+    │   ├── header.css
+    │   └── page.css
+    └── imports/
+        └── import.css
 ```
 
 ### Principais arquivos
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| [index.html](./index.html) | Estrutura da página, cabeçalho, painel do operador e formulário |
-| [imports/import.css](./imports/import.css) | Entrada que importa Normalize.css, estilos, fontes e responsividade |
-| [styles/style.css](./styles/style.css) | Variáveis globais e classes utilitárias |
-| [styles/blocks/page.css](./styles/blocks/page.css) | Fundo preto, distribuição geral e espaçamento da página |
-| [styles/blocks/header.css](./styles/blocks/header.css) | Título, subtítulo e tipografia do cabeçalho |
-| [styles/blocks/form.css](./styles/blocks/form.css) | Campos, checkbox, bordas decorativas, botões e estados do formulário |
-| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css) | Painel lateral de status do operador |
-| [styles/blocks/responsive.css](./styles/blocks/responsive.css) | Adaptação do layout para telas menores |
-| [styles/blocks/footer.css](./styles/blocks/footer.css) | Estilos do rodapé de atribuição |
-| [assets/fonts/font.css](./assets/fonts/font.css) | Declaração das fontes locais |
-| [script/script.js](./script/script.js) | Reservado para validação e interações; atualmente vazio |
-| [.prettierrc](./.prettierrc) | Configuração vazia do Prettier, que utiliza seus padrões |
-| [.prettierignore](./.prettierignore) | Arquivo vazio atualmente reservado para exclusões de formatação |
-| [.gitignore](./.gitignore) | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
-| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md) | Enunciado traduzido e especificações do desafio |
-| [documents/style-guide.md](./documents/style-guide.md) | Cores, tipografia, espaçamento e orientação de acessibilidade |
-| [documents/checklist.md](./documents/checklist.md) | Checklist funcional do desafio |
+| Arquivo                                                                  | Responsabilidade                                                          |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| [index.html](./index.html)                                               | Estrutura da página, cabeçalho, painel do operador e formulário           |
+| [styles/imports/import.css](./styles/imports/import.css)                 | Entrada que importa Normalize.css, estilos globais, blocos e fontes       |
+| [styles/style.css](./styles/style.css)                                   | Variáveis globais e classes utilitárias                                   |
+| [styles/blocks/page.css](./styles/blocks/page.css)                       | Fundo preto, distribuição geral e espaçamento da página                   |
+| [styles/blocks/header.css](./styles/blocks/header.css)                   | Título, subtítulo e tipografia do cabeçalho                               |
+| [styles/blocks/form.css](./styles/blocks/form.css)                       | Campos, checkbox, bordas decorativas, botões e estados do formulário      |
+| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css) | Painel lateral de status do operador                                      |
+| [styles/blocks/footer.css](./styles/blocks/footer.css)                   | Estilos do rodapé de atribuição                                           |
+| [assets/fonts/font.css](./assets/fonts/font.css)                         | Declaração das fontes locais                                              |
+| [script/script.js](./script/script.js)                                   | Inicializa os módulos de validação e interação                            |
+| [script/components/Constants.js](./script/components/Constants.js)       | Referências compartilhadas aos elementos do formulário                    |
+| [script/components/Eyes.js](./script/components/Eyes.js)                 | Alternância visual dos ícones dos campos de senha                         |
+| [script/components/Required.js](./script/components/Required.js)         | Aplicação dinâmica do atributo `required`                                 |
+| [.prettierrc](./.prettierrc)                                             | Configuração vazia do Prettier, que utiliza seus padrões                  |
+| [.prettierignore](./.prettierignore)                                     | Arquivo vazio atualmente reservado para exclusões de formatação           |
+| [.gitignore](./.gitignore)                                               | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
+| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md)                           | Enunciado traduzido e especificações do desafio                           |
+| [documents/style-guide.md](./documents/style-guide.md)                   | Cores, tipografia, espaçamento e orientação de acessibilidade             |
+| [documents/checklist.md](./documents/checklist.md)                       | Checklist funcional do desafio                                            |
 
 ## Arquitetura e organização dos estilos
 
-A folha principal é `imports/import.css`, que organiza a carga das dependências e dos blocos na seguinte ordem:
+A folha principal é `styles/imports/import.css`, que organiza a carga das dependências e dos blocos na seguinte ordem:
 
 1. Normalize.css
 2. Estilos globais
@@ -250,15 +253,24 @@ A folha principal é `imports/import.css`, que organiza a carga das dependência
 6. Painel do operador
 7. Formulário
 8. Fontes
-9. Responsividade
+   As classes são agrupadas por área da interface e reutilizam variáveis e classes utilitárias, como `--limeGreen-color`, `.opacity`, `.upperCase` e `.color`.
 
-As classes são agrupadas por área da interface e reutilizam variáveis e classes utilitárias, como `--limeGreen-color`, `.opacity`, `.upperCase` e `.color`.
+As regras responsivas estão em `styles/style.css` e `styles/blocks/page.css`, aplicadas em telas com largura máxima de `1037px`.
+
+### JavaScript modular
+
+O arquivo `script/script.js` inicializa os módulos:
+
+- `Constants.js` reúne as referências aos elementos do formulário
+- `Required.js` adiciona `required` aos campos e ao checkbox
+- `Eyes.js` troca entre os ícones de olho aberto e fechado
+- `script.js` observa os campos de texto e aplica a classe `form__input_invalid` quando a validação nativa falha
 
 ## Como executar
 
-Não é necessário usar um framework ou instalar uma dependência para visualizar a interface atual.
+Não é necessário usar um framework. Como o projeto utiliza módulos ES, recomenda-se abrir a interface por um servidor local.
 
-### Abrir diretamente
+### Servidor local
 
 1. Clone o repositório:
 
@@ -267,17 +279,13 @@ git clone https://github.com/leandro-90/gamer-sign-up-form-main.git
 cd gamer-sign-up-form-main
 ```
 
-2. Abra [index.html](./index.html) no navegador.
-
-### Executar com servidor local
-
-Com Python disponível:
+2. Com Python disponível, inicie o servidor:
 
 ```bash
 python -m http.server 5500
 ```
 
-Em seguida, acesse:
+3. Acesse:
 
 ```text
 http://localhost:5500
@@ -298,13 +306,13 @@ Não há scripts definidos em `package.json`.
 Exemplo de formatação com o binário local do Prettier:
 
 ```bash
-npx prettier --write index.html styles imports script assets/fonts/font.css
+npx prettier --write index.html styles script assets/fonts/font.css
 ```
 
 Exemplo para verificar arquivos sem alterar o conteúdo:
 
 ```bash
-npx prettier --check index.html styles imports script assets/fonts/font.css
+npx prettier --check index.html styles script assets/fonts/font.css
 ```
 
 ## Requisitos do desafio
@@ -365,24 +373,27 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 
 ## Status do projeto
 
-| Área | Status atual |
-| --- | --- |
-| Estrutura HTML | Implementada |
-| Estilos desktop | Implementados |
-| Estilos mobile/responsivos | Em andamento |
-| Estilos de foco e hover | Implementados parcialmente |
-| Estrutura do painel do operador | Implementada |
-| Validação JavaScript | Não implementada |
-| Medidor de força da senha | Não implementado |
-| Mostrar/ocultar senha | Não implementado |
-| Estado de envio | Não implementado |
-| Mensagem de sucesso | Não implementada |
-| Acessibilidade dinâmica | Não implementada |
-| Testes automatizados | Não configurados |
+| Área                                        | Status atual               |
+| ------------------------------------------- | -------------------------- |
+| Estrutura HTML                              | Implementada               |
+| Estilos desktop                             | Implementados              |
+| Estilos mobile/responsivos                  | Em andamento               |
+| Estilos de foco e hover                     | Implementados parcialmente |
+| Estrutura do painel do operador             | Implementada               |
+| Campos obrigatórios via JavaScript          | Implementado               |
+| Validação nativa básica durante a digitação | Implementada               |
+| Feedback textual dos erros                  | Não implementado           |
+| Medidor de força da senha                   | Não implementado           |
+| Alternância visual dos ícones de senha      | Implementada               |
+| Mostrar/ocultar o conteúdo da senha         | Não implementado           |
+| Estado de envio                             | Não implementado           |
+| Mensagem de sucesso                         | Não implementada           |
+| Acessibilidade dinâmica                     | Não implementada           |
+| Testes automatizados                        | Não configurados           |
 
 ## Autor
 
-- **Leandro Ferreira**
+- **Leandro Ferreira do Nascimento**
 - GitHub: [@leandro-90](https://github.com/leandro-90)
 - LinkedIn: [Leandro Ferreira](https://www.linkedin.com/in/leandro-ferreira-65012844a/)
 - Discord: `leandro_f.98`
