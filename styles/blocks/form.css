@@ -144,6 +144,15 @@
   flex: 1;
 }
 
+.form__input_invalid:invalid {
+  border: red solid;
+}
+
+.form__errorMessage {
+  color: red;
+  opacity: 100%;
+}
+
 .form__input:focus {
   outline: #bff538;
   border: #bff538 solid;
@@ -200,25 +209,6 @@
   opacity: 40%;
 }
 
-.form__buttonSubmit {
-  width: 100%;
-  padding: 15px;
-  margin: 20px 0;
-  font-family: "jetbrains";
-  text-transform: uppercase;
-  font-size: 0.9em;
-  background-color: #bff538;
-  border: none;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.form__buttonSubmit:hover {
-  background-color: white;
-  font-weight: 800;
-  box-shadow: #bff538 5px 5px;
-}
-
 .form__buttonSubmit-disabled {
   width: 100%;
   padding: 15px;
@@ -227,16 +217,13 @@
   text-transform: uppercase;
   font-size: 0.9em;
   background-color: hsla(77, 90%, 59%, 0.7);
+  cursor: not-allowed;
 }
 
 .form__login {
   font-family: "jetbrains";
   font-size: 0.8em;
   margin: 0 auto;
-}
-
-.form__icon-EyePasswordShow {
-  display: block;
 }
 
 .form__icon-EyePasswordHide {

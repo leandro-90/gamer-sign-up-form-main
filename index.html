@@ -19,7 +19,6 @@
       sizes="32x32"
       href="./assets/images/favicon-32x32.png"
     />
-    <link rel="stylesheet" href="imports/import.css" />
     <title>Frontend Mentor | Gamer sign-up form</title>
   </head>
 
@@ -81,7 +80,7 @@
     </div>
     <div class="secund-block">
       <section>
-        <form class="form-nexus" novalidate>
+        <form novalidate>
           <fieldset class="form">
             <!-- Blocos laterais de canto do formulário. -->
             <div
@@ -128,8 +127,7 @@
                 maxlength="20"
                 minlength="3"
               />
-              <label
-                class="form__label-rules opacity form__errorMessage-Validation"
+              <label class="form__label-rules opacity form__errorMessage"
                 >3–20 characters: letters, numbers, _ or -</label
               >
               <label class="form__label" for="email"
@@ -140,7 +138,7 @@
                 id="email"
                 placeholder="you@example.com"
               />
-              <span class="form__errorMessage-Validation"></span>
+              <span class="form__errorMessage"></span>
               <label class="form__label" for="password">
                 <span class="color">></span>
                 Password
@@ -153,13 +151,16 @@
                   minlength="8"
                 />
                 <div class="form__eyeContainer">
+                  <!-- Imagem eyeClosed padrão. -->
                   <img
-                    class="form__input-iconPassword form__icon-EyePasswordClosed"
+                    class="form__input-iconPassword"
                     src="./assets/images/icon-eye-off.svg"
                     alt=""
-                  /><img
+                  />
+                  <!-- Imagem eyeOpend ocultada. -->
+                  <img
                     src="./assets/images/icon-eye.svg"
-                    class="form__input-iconConfirmPassword form__icon-EyePasswordOpend form__icon-EyePasswordHide"
+                    class="form__input-iconConfirmPassword form__icon-EyePasswordHide"
                   />
                 </div>
               </div>
@@ -169,8 +170,7 @@
                 ><span class="form__input-statusLine"></span
                 ><span class="form__input-statusLine"></span>
               </div>
-              <label
-                class="form__label-rules opacity form__errorMessage-Validation"
+              <label class="form__label-rules opacity form__errorMessage"
                 >Use at least 8 characters</label
               >
               <label class="form__label" for="confirmPassword"
@@ -185,23 +185,19 @@
                 />
                 <div href="#" class="form__eyeContainer">
                   <img
-                    class="form__input-iconConfirmPassword form__icon-EyePasswordClosed"
+                    class="form__input-iconConfirmPassword"
                     src="./assets/images/icon-eye-off.svg"
                     alt=""
                   />
                   <img
                     src="./assets/images/icon-eye.svg"
-                    class="form__input-iconConfirmPassword form__icon-EyePasswordOpend form__icon-EyePasswordHide"
+                    class="form__input-iconConfirmPassword form__icon-EyePasswordHide"
                   />
                 </div>
               </div>
-              <span class="form__errorMessage-Validation"></span>
+              <span class="form__errorMessage"></span>
               <div class="form-terms">
-                <div class="form__inputCheckbox" id="terms">
-                  <div
-                    class="form__inputCheckbox-Image form__inputCheckbox-Image_Hide"
-                  ></div>
-                </div>
+                <input class="form__inputCheckbox" type="checkbox" id="terms" />
                 <label class="form__label-checkbox" for="terms"
                   >I accept the
                   <a href="#" class="form__label-checkboxLink">Terms</a> and
@@ -209,7 +205,7 @@
                   >.</label
                 >
               </div>
-              <span class="form__errorMessage-Validation"></span>
+              <span class=""></span>
             </div>
             <button type="submit" class="form__buttonSubmit-disabled" disabled>
               Initialize account
@@ -249,7 +245,7 @@
         </form>
       </section>
 
-      <footer class="attribution">
+      <footer>
         Challenge by
         <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a
         >. Coded by
@@ -260,6 +256,7 @@
         >.
       </footer>
     </div>
+    <link rel="stylesheet" href="./styles/imports/import.css" />
     <script type="module" src="./script/script.js"></script>
   </body>
 </html>
