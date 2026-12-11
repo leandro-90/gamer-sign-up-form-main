@@ -9,6 +9,8 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais e a validação nativa básica já estão implementados. As validações completas, os feedbacks de erro, o envio e os testes automatizados ainda estão pendentes.
+
 ## Sumário
 
 - [Visão geral](#visão-geral)
@@ -203,6 +205,7 @@ gamer-sign-up-form-main/
 │   ├── components/
 │   │   ├── Constants.js
 │   │   ├── Eyes.js
+│   │   ├── FormValidator.js
 │   │   └── Required.js
 │   └── script.js
 └── styles/
@@ -219,27 +222,28 @@ gamer-sign-up-form-main/
 
 ### Principais arquivos
 
-| Arquivo                                                                  | Responsabilidade                                                          |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| [index.html](./index.html)                                               | Estrutura da página, cabeçalho, painel do operador e formulário           |
-| [styles/imports/import.css](./styles/imports/import.css)                 | Entrada que importa Normalize.css, estilos globais, blocos e fontes       |
-| [styles/style.css](./styles/style.css)                                   | Variáveis globais e classes utilitárias                                   |
-| [styles/blocks/page.css](./styles/blocks/page.css)                       | Fundo preto, distribuição geral e espaçamento da página                   |
-| [styles/blocks/header.css](./styles/blocks/header.css)                   | Título, subtítulo e tipografia do cabeçalho                               |
-| [styles/blocks/form.css](./styles/blocks/form.css)                       | Campos, checkbox, bordas decorativas, botões e estados do formulário      |
-| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css) | Painel lateral de status do operador                                      |
-| [styles/blocks/footer.css](./styles/blocks/footer.css)                   | Estilos do rodapé de atribuição                                           |
-| [assets/fonts/font.css](./assets/fonts/font.css)                         | Declaração das fontes locais                                              |
-| [script/script.js](./script/script.js)                                   | Inicializa os módulos de validação e interação                            |
-| [script/components/Constants.js](./script/components/Constants.js)       | Referências compartilhadas aos elementos do formulário                    |
-| [script/components/Eyes.js](./script/components/Eyes.js)                 | Alternância visual dos ícones dos campos de senha                         |
-| [script/components/Required.js](./script/components/Required.js)         | Aplicação dinâmica do atributo `required`                                 |
-| [.prettierrc](./.prettierrc)                                             | Configuração vazia do Prettier, que utiliza seus padrões                  |
-| [.prettierignore](./.prettierignore)                                     | Arquivo vazio atualmente reservado para exclusões de formatação           |
-| [.gitignore](./.gitignore)                                               | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
-| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md)                           | Enunciado traduzido e especificações do desafio                           |
-| [documents/style-guide.md](./documents/style-guide.md)                   | Cores, tipografia, espaçamento e orientação de acessibilidade             |
-| [documents/checklist.md](./documents/checklist.md)                       | Checklist funcional do desafio                                            |
+| Arquivo                                                                    | Responsabilidade                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [index.html](./index.html)                                                 | Estrutura da página, cabeçalho, painel do operador e formulário           |
+| [styles/imports/import.css](./styles/imports/import.css)                   | Entrada que importa Normalize.css, estilos globais, blocos e fontes       |
+| [styles/style.css](./styles/style.css)                                     | Variáveis globais e classes utilitárias                                   |
+| [styles/blocks/page.css](./styles/blocks/page.css)                         | Fundo preto, distribuição geral e espaçamento da página                   |
+| [styles/blocks/header.css](./styles/blocks/header.css)                     | Título, subtítulo e tipografia do cabeçalho                               |
+| [styles/blocks/form.css](./styles/blocks/form.css)                         | Campos, checkbox, bordas decorativas, botões e estados do formulário      |
+| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css)   | Painel lateral de status do operador                                      |
+| [styles/blocks/footer.css](./styles/blocks/footer.css)                     | Estilos do rodapé de atribuição                                           |
+| [assets/fonts/font.css](./assets/fonts/font.css)                           | Declaração das fontes locais                                              |
+| [script/script.js](./script/script.js)                                     | Inicializa os módulos de validação e interação                            |
+| [script/components/Constants.js](./script/components/Constants.js)         | Referências compartilhadas aos elementos do formulário                    |
+| [script/components/Eyes.js](./script/components/Eyes.js)                   | Alternância visual dos ícones dos campos de senha                         |
+| [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa básica durante a digitação                               |
+| [script/components/Required.js](./script/components/Required.js)           | Aplicação dinâmica do atributo `required`                                 |
+| [.prettierrc](./.prettierrc)                                               | Configuração vazia do Prettier, que utiliza seus padrões                  |
+| [.prettierignore](./.prettierignore)                                       | Arquivo vazio atualmente reservado para exclusões de formatação           |
+| [.gitignore](./.gitignore)                                                 | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
+| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md)                             | Enunciado traduzido e especificações do desafio                           |
+| [documents/style-guide.md](./documents/style-guide.md)                     | Cores, tipografia, espaçamento e orientação de acessibilidade             |
+| [documents/checklist.md](./documents/checklist.md)                         | Checklist funcional do desafio                                            |
 
 ## Arquitetura e organização dos estilos
 
@@ -264,7 +268,8 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos e ao checkbox
 - `Eyes.js` troca entre os ícones de olho aberto e fechado
-- `script.js` observa os campos de texto e aplica a classe `form__input_invalid` quando a validação nativa falha
+- `FormValidator.js` observa os campos e aplica a classe `form__input_invalid` quando a validação nativa falha
+- `script.js` importa e executa os módulos na sequência necessária
 
 ## Como executar
 
