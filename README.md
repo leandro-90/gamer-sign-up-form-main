@@ -94,12 +94,12 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 
 ### Desenvolvimento da interface
 
-| Tecnologia    | Versão/configuração | Uso no projeto                                                        |
-| ------------- | ------------------- | --------------------------------------------------------------------- |
-| HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário                     |
-| CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade                   |
-| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa e feedback textual               |
-| Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                             |
+| Tecnologia    | Versão/configuração | Uso no projeto                                           |
+| ------------- | ------------------- | -------------------------------------------------------- |
+| HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário        |
+| CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade      |
+| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa e feedback textual |
+| Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                |
 
 ### CSS
 
