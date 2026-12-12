@@ -128,7 +128,7 @@
                 minlength="3"
               />
               <label
-                class="form__label-rules opacity form__error"
+                class="form__label-rules opacity"
                 id="errorMessage-userName"
                 >3–20 characters: letters, numbers, _ or -</label
               >
@@ -140,7 +140,7 @@
                 id="email"
                 placeholder="you@example.com"
               />
-              <span class="form__error" id="errorMessage-email"></span>
+              <span class="" id="errorMessage-email"></span>
               <label class="form__label" for="password">
                 <span class="color">></span>
                 Password
@@ -173,7 +173,7 @@
                 ><span class="form__input-statusLine"></span>
               </div>
               <label
-                class="form__label-rules opacity form__error"
+                class="form__label-rules opacity"
                 id="errorMessage-password"
                 >Use at least 8 characters</label
               >
@@ -199,10 +199,7 @@
                   />
                 </div>
               </div>
-              <span
-                class="form__error"
-                id="errorMessage-confirmPassword"
-              ></span>
+              <span class="" id="errorMessage-confirmPassword"></span>
               <div class="form-terms">
                 <input class="form__inputCheckbox" type="checkbox" id="terms" />
                 <label
@@ -217,7 +214,12 @@
               </div>
               <span class=""></span>
             </div>
-            <button type="submit" class="form__buttonSubmit-disabled" disabled>
+            <button
+              type="submit"
+              class="form__buttonSubmit-disabled"
+              id="form__submitButton"
+              disabled
+            >
               Initialize account
             </button>
             <p class="form__login">
