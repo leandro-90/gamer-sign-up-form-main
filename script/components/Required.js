@@ -1,4 +1,4 @@
-import { formItems } from "./constants.js";
+import { formItems } from "./Constants.js";
 
 export function inputAddRequired() {
   formItems.forEach((item) => {

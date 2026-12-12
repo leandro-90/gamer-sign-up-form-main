@@ -1,4 +1,4 @@
-import { eyeContainer } from "./constants.js";
+import { eyeContainer } from "./Constants.js";
 
 function EyesToggle() {
   for (const elementEye of eyeContainer) {

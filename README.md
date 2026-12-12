@@ -204,7 +204,7 @@ gamer-sign-up-form-main/
 │   └── style-guide.md
 ├── script/
 │   ├── components/
-│   │   ├── constants.js
+│   │   ├── Constants.js
 │   │   ├── Eyes.js
 │   │   ├── FormValidator.js
 │   │   └── Required.js
@@ -235,7 +235,7 @@ gamer-sign-up-form-main/
 | [styles/blocks/footer.css](./styles/blocks/footer.css)                     | Estilos do rodapé de atribuição                                           |
 | [assets/fonts/font.css](./assets/fonts/font.css)                           | Declaração das fontes locais                                              |
 | [script/script.js](./script/script.js)                                     | Inicializa os módulos de validação e interação                            |
-| [script/components/constants.js](./script/components/constants.js)         | Referências compartilhadas aos elementos do formulário                    |
+| [script/components/Constants.js](./script/components/Constants.js)         | Referências compartilhadas aos elementos do formulário                    |
 | [script/components/Eyes.js](./script/components/Eyes.js)                   | Alternância visual dos ícones dos campos de senha                         |
 | [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa e mensagens de erro durante a digitação                  |
 | [script/components/Required.js](./script/components/Required.js)           | Aplicação dinâmica do atributo `required`                                 |
@@ -266,7 +266,7 @@ As regras responsivas estão em `styles/style.css` e `styles/blocks/page.css`, a
 
 O arquivo `script/script.js` inicializa os módulos:
 
-- `constants.js` reúne as referências aos elementos do formulário
+- `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado
 - `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado e aplica `form__input_invalid` quando a validação falha
