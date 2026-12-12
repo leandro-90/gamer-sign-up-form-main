@@ -9,7 +9,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais e a validação nativa básica já estão implementados. As validações completas, os feedbacks de erro, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa básica já estão implementados. As validações personalizadas, o envio e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -71,12 +71,13 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Configuração do Prettier no diretório do projeto
 - Aplicação dinâmica do atributo `required` aos campos
 - Validação nativa básica de campos durante a digitação
+- Feedback textual com as mensagens nativas do navegador
 - Alternância visual dos ícones para mostrar/ocultar senha
 
 ### Planejadas
 
 - Validação personalizada do callsign
-- Feedback textual para formato de e-mail inválido
+- Mensagens de erro personalizadas para cada regra
 - Validação da confirmação de senha
 - Validação do aceite dos termos
 - Feedback visual e textual de erros
@@ -97,7 +98,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 | ------------- | ------------------- | --------------------------------------------------------------------- |
 | HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário                     |
 | CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade                   |
-| JavaScript    | Módulos ES          | Campos obrigatórios, validação básica e alternância visual dos ícones |
+| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa e feedback textual               |
 | Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                             |
 
 ### CSS
@@ -236,7 +237,7 @@ gamer-sign-up-form-main/
 | [script/script.js](./script/script.js)                                     | Inicializa os módulos de validação e interação                            |
 | [script/components/Constants.js](./script/components/Constants.js)         | Referências compartilhadas aos elementos do formulário                    |
 | [script/components/Eyes.js](./script/components/Eyes.js)                   | Alternância visual dos ícones dos campos de senha                         |
-| [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa básica durante a digitação                               |
+| [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa e mensagens de erro durante a digitação                  |
 | [script/components/Required.js](./script/components/Required.js)           | Aplicação dinâmica do atributo `required`                                 |
 | [.prettierrc](./.prettierrc)                                               | Configuração vazia do Prettier, que utiliza seus padrões                  |
 | [.prettierignore](./.prettierignore)                                       | Arquivo vazio atualmente reservado para exclusões de formatação           |
@@ -268,7 +269,7 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos e ao checkbox
 - `Eyes.js` troca entre os ícones de olho aberto e fechado
-- `FormValidator.js` observa os campos e aplica a classe `form__input_invalid` quando a validação nativa falha
+- `FormValidator.js` observa a digitação, aplica `form__input_invalid` e exibe a `validationMessage` do navegador quando a validação nativa falha
 - `script.js` importa e executa os módulos na sequência necessária
 
 ## Como executar
@@ -387,7 +388,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Estrutura do painel do operador             | Implementada               |
 | Campos obrigatórios via JavaScript          | Implementado               |
 | Validação nativa básica durante a digitação | Implementada               |
-| Feedback textual dos erros                  | Não implementado           |
+| Feedback textual dos erros                  | Implementado parcialmente  |
 | Medidor de força da senha                   | Não implementado           |
 | Alternância visual dos ícones de senha      | Implementada               |
 | Mostrar/ocultar o conteúdo da senha         | Não implementado           |
