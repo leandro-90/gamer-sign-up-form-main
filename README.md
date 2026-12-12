@@ -9,7 +9,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa básica já estão implementados. As validações personalizadas, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. As validações personalizadas, o envio e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -70,7 +70,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Normalize.css para padronização entre navegadores
 - Configuração do Prettier no diretório do projeto
 - Aplicação dinâmica do atributo `required` aos campos
-- Validação nativa básica de campos durante a digitação
+- Validação nativa de campos durante a digitação
 - Feedback textual com as mensagens nativas do navegador
 - Alternância visual dos ícones para mostrar/ocultar senha
 
@@ -267,10 +267,22 @@ As regras responsivas estão em `styles/style.css` e `styles/blocks/page.css`, a
 O arquivo `script/script.js` inicializa os módulos:
 
 - `Constants.js` reúne as referências aos elementos do formulário
-- `Required.js` adiciona `required` aos campos e ao checkbox
+- `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado
-- `FormValidator.js` observa a digitação, aplica `form__input_invalid` e exibe a `validationMessage` do navegador quando a validação nativa falha
+- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado e aplica `form__input_invalid` quando a validação falha
 - `script.js` importa e executa os módulos na sequência necessária
+
+### Validação durante a digitação
+
+O formulário possui `novalidate` para evitar os avisos padrão do navegador durante o envio. O módulo `FormValidator.js` mantém a validação de restrições nativa do HTML:
+
+- Cada entrada é verificada com `checkValidity()` durante o evento `input`
+- O identificador do campo é usado para localizar o elemento `#errorMessage-{id}`
+- Campos inválidos recebem `form__input_invalid` e `form__error`
+- O texto da mensagem é preenchido com `validationMessage`
+- Campos válidos removem `form__error` da mensagem e limpam o texto das entradas
+
+Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. Regras específicas do desafio, como a confirmação de senha e o formato do callsign, ainda dependem de validação personalizada.
 
 ## Como executar
 
@@ -379,23 +391,23 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 
 ## Status do projeto
 
-| Área                                        | Status atual               |
-| ------------------------------------------- | -------------------------- |
-| Estrutura HTML                              | Implementada               |
-| Estilos desktop                             | Implementados              |
-| Estilos mobile/responsivos                  | Em andamento               |
-| Estilos de foco e hover                     | Implementados parcialmente |
-| Estrutura do painel do operador             | Implementada               |
-| Campos obrigatórios via JavaScript          | Implementado               |
-| Validação nativa básica durante a digitação | Implementada               |
-| Feedback textual dos erros                  | Implementado parcialmente  |
-| Medidor de força da senha                   | Não implementado           |
-| Alternância visual dos ícones de senha      | Implementada               |
-| Mostrar/ocultar o conteúdo da senha         | Não implementado           |
-| Estado de envio                             | Não implementado           |
-| Mensagem de sucesso                         | Não implementada           |
-| Acessibilidade dinâmica                     | Não implementada           |
-| Testes automatizados                        | Não configurados           |
+| Área                                   | Status atual               |
+| -------------------------------------- | -------------------------- |
+| Estrutura HTML                         | Implementada               |
+| Estilos desktop                        | Implementados              |
+| Estilos mobile/responsivos             | Em andamento               |
+| Estilos de foco e hover                | Implementados parcialmente |
+| Estrutura do painel do operador        | Implementada               |
+| Campos obrigatórios via JavaScript     | Implementado               |
+| Validação nativa durante a digitação   | Implementada               |
+| Feedback textual dos erros             | Implementado parcialmente  |
+| Medidor de força da senha              | Não implementado           |
+| Alternância visual dos ícones de senha | Implementada               |
+| Mostrar/ocultar o conteúdo da senha    | Não implementado           |
+| Estado de envio                        | Não implementado           |
+| Mensagem de sucesso                    | Não implementada           |
+| Acessibilidade dinâmica                | Não implementada           |
+| Testes automatizados                   | Não configurados           |
 
 ## Autor
 
