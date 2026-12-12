@@ -1,4 +1,4 @@
-import { form, submitButton } from "./Constants.js";
+import { form, submitButton } from "./constants.js";
 
 function inputValidator() {
   form.addEventListener("input", (item) => {
