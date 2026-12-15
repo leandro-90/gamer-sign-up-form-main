@@ -89,12 +89,21 @@
   font-family: "jetbrains";
 }
 
-.form-terms {
+.form__terms {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   padding-top: 20px;
   column-gap: 20px;
+}
+
+.form__terms-row {
+  padding: 10px;
+  column-gap: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .form__inputCheckbox {

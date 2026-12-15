@@ -5,5 +5,8 @@ export function inputAddRequired() {
     if (item.classList.contains("form__input")) {
       item.setAttribute("required", "");
     }
+    if (item.classList.contains("form__inputCheckbox")) {
+      item.setAttribute("required", "");
+    }
   });
 }

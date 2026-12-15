@@ -24,6 +24,10 @@
   color: var(--limeGreen-color);
 }
 
+fieldset {
+  border: none;
+}
+
 @media screen and (max-width: 1037px) {
   .first-block {
     width: 100%;

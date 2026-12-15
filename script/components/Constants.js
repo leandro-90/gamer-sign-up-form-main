@@ -4,7 +4,7 @@ const assignment = document.getElementsByClassName(
 const readyState = document.getElementsByClassName(
   "form-Read-State__readyState",
 );
-const form = document.getElementsByClassName("form")[0];
+const form = document.getElementsByTagName("form")[0];
 const pending = form.getElementsByClassName("form-Read-State__pending");
 const statusLinePassword = form.getElementsByClassName(
   "form__input-statusLine",
