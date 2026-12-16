@@ -1,6 +1,6 @@
 import { form, submitButton } from "./Constants.js";
 
-function inputValidator() {
+function formValidator() {
   // Adiciona ouvinte de evento de leitura para o formulário inteiro.
   form.addEventListener("input", (item) => {
     const formInput = item.target; // Pega todos os campos que o usuário digitar e clicar dentro do formuário.
@@ -29,4 +29,4 @@ function inputValidator() {
   });
 }
 
-export { inputValidator };
+export { formValidator };

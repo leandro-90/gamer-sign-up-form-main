@@ -122,10 +122,11 @@
                 class="form__input"
                 type="text"
                 id="userName"
+                minlength="3"
+                maxlength="20"
                 placeholder="e.g. Vortex_07"
                 autocomplete="off"
-                maxlength="20"
-                minlength="3"
+                pattern="[a-zA-Z0-9_-]{3,20}"
               />
               <label
                 class="form__label-rules opacity"
@@ -187,7 +188,7 @@
                   id="confirmPassword"
                   minlength="8"
                 />
-                <div href="#" class="form__eyeContainer">
+                <div class="form__eyeContainer">
                   <img
                     class="form__input-iconConfirmPassword"
                     src="./assets/images/icon-eye-off.svg"
