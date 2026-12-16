@@ -21,10 +21,16 @@ function formValidator() {
       submitButton.disabled = false;
       submitButton.style.cursor = "pointer";
       if (password.value !== confirmPassword.value) {
+        password.classList.add("form__input_invalid");
+        confirmPassword.classList.add("form__input_invalid");
         submitButton.disabled = true;
         submitButton.style.cursor = "not-allowed";
+        errorMessage.textContent = formInput.setCustomValidity("As senhas não conincidem!");
       } else {
+        password.classList.remove("form__input_invalid");
+        confirmPassword.classList.remove("form__input_invalid");
         submitButton.disabled = false;
+        errorMessage.textContent = "";
       }
     } else {
       submitButton.disabled = true;

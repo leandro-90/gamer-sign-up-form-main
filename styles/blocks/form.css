@@ -157,6 +157,10 @@
   border: red solid;
 }
 
+.form__input_invalid {
+  border: red solid;
+}
+
 .form__error {
   color: red;
   opacity: 100%;
