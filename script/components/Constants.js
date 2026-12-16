@@ -18,6 +18,8 @@ const submitButton = form.getElementsByClassName(
   "form__buttonSubmit-disabled",
 )[0];
 const eyeContainer = form.getElementsByClassName("form__eyeContainer");
+const password = document.querySelector("#password");
+const confirmPassword = document.querySelector("#confirmPassword");
 
 export {
   assignment,
@@ -31,4 +33,6 @@ export {
   submitButton,
   inputs,
   formItems,
+  password,
+  confirmPassword,
 };

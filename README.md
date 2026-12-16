@@ -9,7 +9,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. As validações personalizadas, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. A correspondência entre as duas senhas também bloqueia o envio. As validações personalizadas do callsign, o medidor de força, o envio e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -40,7 +40,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação e alternância visual dos ícones de senha.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, confirmação das senhas e alternância independente dos ícones de visibilidade.
 
 ## Prévia
 
@@ -73,17 +73,17 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Validação nativa de campos durante a digitação
 - Feedback textual com as mensagens nativas do navegador
 - Alternância visual dos ícones para mostrar/ocultar senha
+- Confirmação de que as duas senhas são iguais antes de habilitar o envio
+- Visibilidade independente dos campos de senha
 
 ### Planejadas
 
-- Validação personalizada do callsign
+- Validação personalizada do formato do callsign
 - Mensagens de erro personalizadas para cada regra
-- Validação da confirmação de senha
 - Validação do aceite dos termos
 - Feedback visual e textual de erros
 - Medidor real de força da senha
 - Atualização dinâmica do painel “Operator ID”
-- Alternância completa entre senha visível e ocultada
 - Estados de carregamento e envio
 - Mensagem de cadastro concluído
 - Navegação completa por teclado
@@ -94,12 +94,12 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 
 ### Desenvolvimento da interface
 
-| Tecnologia    | Versão/configuração | Uso no projeto                                           |
-| ------------- | ------------------- | -------------------------------------------------------- |
-| HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário        |
-| CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade      |
-| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa e feedback textual |
-| Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                |
+| Tecnologia    | Versão/configuração | Uso no projeto                                                 |
+| ------------- | ------------------- | -------------------------------------------------------------- |
+| HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário              |
+| CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade            |
+| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa e confirmação das senhas |
+| Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                      |
 
 ### CSS
 
@@ -236,8 +236,8 @@ gamer-sign-up-form-main/
 | [assets/fonts/font.css](./assets/fonts/font.css)                           | Declaração das fontes locais                                              |
 | [script/script.js](./script/script.js)                                     | Inicializa os módulos de validação e interação                            |
 | [script/components/Constants.js](./script/components/Constants.js)         | Referências compartilhadas aos elementos do formulário                    |
-| [script/components/Eyes.js](./script/components/Eyes.js)                   | Alternância visual dos ícones dos campos de senha                         |
-| [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa e mensagens de erro durante a digitação                  |
+| [script/components/Eyes.js](./script/components/Eyes.js)                   | Alternância independente da visibilidade dos campos de senha              |
+| [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa, mensagens de erro e confirmação das senhas              |
 | [script/components/Required.js](./script/components/Required.js)           | Aplicação dinâmica do atributo `required`                                 |
 | [.prettierrc](./.prettierrc)                                               | Configuração vazia do Prettier, que utiliza seus padrões                  |
 | [.prettierignore](./.prettierignore)                                       | Arquivo vazio atualmente reservado para exclusões de formatação           |
@@ -268,8 +268,9 @@ O arquivo `script/script.js` inicializa os módulos:
 
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos de entrada
-- `Eyes.js` troca entre os ícones de olho aberto e fechado
+- `Eyes.js` troca entre os ícones de olho aberto e fechado de cada campo de senha
 - `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado e aplica `form__input_invalid` quando a validação falha
+- `Constants.js` mantém referências compartilhadas aos campos de senha utilizados na validação
 - `script.js` importa e executa os módulos na sequência necessária
 
 ### Validação durante a digitação
@@ -281,8 +282,10 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Campos inválidos recebem `form__input_invalid` e `form__error`
 - O texto da mensagem é preenchido com `validationMessage`
 - Campos válidos removem `form__error` da mensagem e limpam o texto das entradas
+- Quando as senhas não coincidem, o botão de envio permanece desabilitado
+- Cada campo de senha pode ser mostrado ou ocultado independentemente
 
-Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. Regras específicas do desafio, como a confirmação de senha e o formato do callsign, ainda dependem de validação personalizada.
+Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. A correspondência das senhas é comparada no módulo `FormValidator.js`. Regras específicas do desafio, como o formato permitido do callsign, ainda dependem de validação personalizada.
 
 ## Como executar
 
@@ -391,23 +394,24 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 
 ## Status do projeto
 
-| Área                                   | Status atual               |
-| -------------------------------------- | -------------------------- |
-| Estrutura HTML                         | Implementada               |
-| Estilos desktop                        | Implementados              |
-| Estilos mobile/responsivos             | Em andamento               |
-| Estilos de foco e hover                | Implementados parcialmente |
-| Estrutura do painel do operador        | Implementada               |
-| Campos obrigatórios via JavaScript     | Implementado               |
-| Validação nativa durante a digitação   | Implementada               |
-| Feedback textual dos erros             | Implementado parcialmente  |
-| Medidor de força da senha              | Não implementado           |
-| Alternância visual dos ícones de senha | Implementada               |
-| Mostrar/ocultar o conteúdo da senha    | Não implementado           |
-| Estado de envio                        | Não implementado           |
-| Mensagem de sucesso                    | Não implementada           |
-| Acessibilidade dinâmica                | Não implementada           |
-| Testes automatizados                   | Não configurados           |
+| Área                                   | Status atual                   |
+| -------------------------------------- | ------------------------------ |
+| Estrutura HTML                         | Implementada                   |
+| Estilos desktop                        | Implementados                  |
+| Estilos mobile/responsivos             | Em andamento                   |
+| Estilos de foco e hover                | Implementados parcialmente     |
+| Estrutura do painel do operador        | Implementada                   |
+| Campos obrigatórios via JavaScript     | Implementado                   |
+| Validação nativa durante a digitação   | Implementada                   |
+| Feedback textual dos erros             | Implementado parcialmente      |
+| Confirmação das duas senhas            | Implementada                   |
+| Medidor de força da senha              | Não implementado               |
+| Alternância visual dos ícones de senha | Implementada                   |
+| Mostrar/ocultar o conteúdo da senha    | Implementado independentemente |
+| Estado de envio                        | Não implementado               |
+| Mensagem de sucesso                    | Não implementada               |
+| Acessibilidade dinâmica                | Não implementada               |
+| Testes automatizados                   | Não configurados               |
 
 ## Autor
 

@@ -1,14 +1,12 @@
-import { form, submitButton } from "./Constants.js";
+import { form, submitButton, password, confirmPassword } from "./Constants.js";
 
 function formValidator() {
-  // Adiciona ouvinte de evento de leitura para o formulário inteiro.
   form.addEventListener("input", (item) => {
-    const formInput = item.target; // Pega todos os campos que o usuário digitar e clicar dentro do formuário.
+    const formInput = item.target;
     const errorMessage = document.querySelector(
       `#errorMessage-${formInput.id}`,
-    ); // Seleciona os elementos que tiverem linkado como ID de cada `input`.
+    );
     if (formInput.checkValidity()) {
-      // Valida cada `input` de acordo com os dados fornecidos do usuário.
       formInput.classList.remove("form__input_invalid");
       errorMessage.classList.remove("form__error");
       if (formInput.classList.contains("form__input")) {
@@ -22,6 +20,12 @@ function formValidator() {
     if (form.checkValidity()) {
       submitButton.disabled = false;
       submitButton.style.cursor = "pointer";
+      if (password.value !== confirmPassword.value) {
+        submitButton.disabled = true;
+        submitButton.style.cursor = "not-allowed";
+      } else {
+        submitButton.disabled = false;
+      }
     } else {
       submitButton.disabled = true;
       submitButton.style.cursor = "not-allowed";
