@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="167.58" height="37.62" viewBox="0 0 196 44" fill="none">
+  <defs>
+    <linearGradient id="button-gradient" x1="0" y1="0" x2="196" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#05070D"/>
+    </linearGradient>
+    <linearGradient id="border-gradient" x1="0" y1="0" x2="196" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="194" height="42" rx="8" fill="url(#button-gradient)"/>
+  <rect x="1" y="1" width="194" height="42" rx="8" stroke="url(#border-gradient)" stroke-width="2"/>
+  <path d="M25 25V17m0 0-5 5m5-5 5 5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <text x="42" y="27" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.1">VOLTAR AO TOPO</text>
+</svg>

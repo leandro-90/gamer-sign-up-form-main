@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 # NEONCORE | Gamer sign-up form
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
@@ -30,6 +32,8 @@ Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mento
 
 ## Visão geral
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 A interface contém um cabeçalho com identidade da marca, um painel com o status do operador e um formulário com:
 
 - Callsign
@@ -44,11 +48,15 @@ O layout foi construído com HTML semântico, CSS modular e recursos locais. O J
 
 ## Prévia
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 ![Prévia da interface NEONCORE](./design/preview.jpg)
 
 A pasta `design/` contém os layouts de referência desktop e mobile, além das imagens dos estados de erro, preenchimento, foco, hover, visibilidade da senha, força da senha, envio e sucesso.
 
 ## Funcionalidades
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 ### Implementadas
 
@@ -91,6 +99,8 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Testes de acessibilidade
 
 ## Tecnologias utilizadas
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 ### Desenvolvimento da interface
 
@@ -143,6 +153,8 @@ O `package.json` principal declara:
 O `normalize.css` na versão `8.0.1` é importado de `node_modules`, mas não está declarado no `package.json` nem no `package-lock.json` do projeto.
 
 ## Estrutura detalhada do projeto
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 ```text
 gamer-sign-up-form-main/
@@ -248,6 +260,8 @@ gamer-sign-up-form-main/
 
 ## Arquitetura e organização dos estilos
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 A folha principal é `styles/imports/import.css`, que organiza a carga das dependências e dos blocos na seguinte ordem:
 
 1. Normalize.css
@@ -289,6 +303,8 @@ Essa validação cobre as regras declaradas no HTML, como `required`, `minlength
 
 ## Como executar
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 Não é necessário usar um framework. Como o projeto utiliza módulos ES, recomenda-se abrir a interface por um servidor local.
 
 ### Servidor local
@@ -322,6 +338,8 @@ Isso instala as dependências declaradas no diretório principal, incluindo Pret
 
 ## Comandos disponíveis
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 Não há scripts definidos em `package.json`.
 
 Exemplo de formatação com o binário local do Prettier:
@@ -337,6 +355,8 @@ npx prettier --check index.html styles script assets/fonts/font.css
 ```
 
 ## Requisitos do desafio
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 O desafio exige que os usuários possam:
 
@@ -369,6 +389,8 @@ O desafio exige que os usuários possam:
 
 ## Responsividade
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 A media query principal é aplicada abaixo de `1037px` e:
 
 - Remove a distribuição lado a lado da página
@@ -379,6 +401,8 @@ A media query principal é aplicada abaixo de `1037px` e:
 A implementação atual está preparada para adaptar o layout, mas ainda pode exigir ajustes visuais maiores em mobile para atingir todos os estados apresentados nas referências.
 
 ## Acessibilidade
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 A estrutura já utiliza rótulos associados aos campos e navegação nativa do navegador. Os próximos passos devem incluir:
 
@@ -393,6 +417,8 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 - Preferência por movimento reduzido em futuras animações
 
 ## Status do projeto
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 | Área                                   | Status atual                   |
 | -------------------------------------- | ------------------------------ |
@@ -415,12 +441,16 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 
 ## Autor
 
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
+
 - **Leandro Ferreira do Nascimento**
 - GitHub: [@leandro-90](https://github.com/leandro-90)
 - LinkedIn: [Leandro Ferreira](https://www.linkedin.com/in/leandro-ferreira-65012844a/)
 - Discord: `leandro_f.98`
 
 ## Licença e créditos
+
+<p align="right"><a href="#top" aria-label="Voltar ao topo"><img src="./assets/images/back-to-top.svg" alt="↑ Voltar ao topo"></a></p>
 
 Este projeto foi criado para fins educacionais como parte de um desafio de frontend.
 
