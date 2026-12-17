@@ -83,6 +83,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Alternância visual dos ícones para mostrar/ocultar senha
 - Confirmação de que as duas senhas são iguais antes de habilitar o envio
 - Visibilidade independente dos campos de senha
+- Destaque visual em vermelho nos campos de senha e confirmação quando os valores não coincidem
 
 ### Planejadas
 
@@ -297,6 +298,7 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - O texto da mensagem é preenchido com `validationMessage`
 - Campos válidos removem `form__error` da mensagem e limpam o texto das entradas
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
+- Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - Cada campo de senha pode ser mostrado ou ocultado independentemente
 
 Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. A correspondência das senhas é comparada no módulo `FormValidator.js`. Regras específicas do desafio, como o formato permitido do callsign, ainda dependem de validação personalizada.
@@ -431,6 +433,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Validação nativa durante a digitação   | Implementada                   |
 | Feedback textual dos erros             | Implementado parcialmente      |
 | Confirmação das duas senhas            | Implementada                   |
+| Destaque visual de senhas divergentes  | Implementado                   |
 | Medidor de força da senha              | Não implementado               |
 | Alternância visual dos ícones de senha | Implementada                   |
 | Mostrar/ocultar o conteúdo da senha    | Implementado independentemente |
