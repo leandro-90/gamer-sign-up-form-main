@@ -78,19 +78,22 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Normalize.css para padronização entre navegadores
 - Configuração do Prettier no diretório do projeto
 - Aplicação dinâmica do atributo `required` aos campos
+- Validação nativa do aceite dos termos
 - Validação nativa de campos durante a digitação
 - Feedback textual com as mensagens nativas do navegador
+- Mensagens de erro com tamanho de fonte ajustado para melhor leitura
 - Alternância visual dos ícones para mostrar/ocultar senha
 - Confirmação de que as duas senhas são iguais antes de habilitar o envio
 - Visibilidade independente dos campos de senha
 - Destaque visual em vermelho nos campos de senha e confirmação quando os valores não coincidem
+- Mensagem textual específica quando as senhas não coincidem
 
 ### Planejadas
 
 - Validação personalizada do formato do callsign
 - Mensagens de erro personalizadas para cada regra
-- Validação do aceite dos termos
-- Feedback visual e textual de erros
+- Mensagem personalizada para o aceite dos termos
+- Feedback visual e textual completo para todas as regras
 - Medidor real de força da senha
 - Atualização dinâmica do painel “Operator ID”
 - Estados de carregamento e envio
@@ -218,6 +221,7 @@ gamer-sign-up-form-main/
 ├── script/
 │   ├── components/
 │   │   ├── Constants.js
+│   │   ├── ComparePasswords.js
 │   │   ├── Eyes.js
 │   │   ├── FormValidator.js
 │   │   └── Required.js
@@ -236,28 +240,29 @@ gamer-sign-up-form-main/
 
 ### Principais arquivos
 
-| Arquivo                                                                    | Responsabilidade                                                          |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [index.html](./index.html)                                                 | Estrutura da página, cabeçalho, painel do operador e formulário           |
-| [styles/imports/import.css](./styles/imports/import.css)                   | Entrada que importa Normalize.css, estilos globais, blocos e fontes       |
-| [styles/style.css](./styles/style.css)                                     | Variáveis globais e classes utilitárias                                   |
-| [styles/blocks/page.css](./styles/blocks/page.css)                         | Fundo preto, distribuição geral e espaçamento da página                   |
-| [styles/blocks/header.css](./styles/blocks/header.css)                     | Título, subtítulo e tipografia do cabeçalho                               |
-| [styles/blocks/form.css](./styles/blocks/form.css)                         | Campos, checkbox, bordas decorativas, botões e estados do formulário      |
-| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css)   | Painel lateral de status do operador                                      |
-| [styles/blocks/footer.css](./styles/blocks/footer.css)                     | Estilos do rodapé de atribuição                                           |
-| [assets/fonts/font.css](./assets/fonts/font.css)                           | Declaração das fontes locais                                              |
-| [script/script.js](./script/script.js)                                     | Inicializa os módulos de validação e interação                            |
-| [script/components/Constants.js](./script/components/Constants.js)         | Referências compartilhadas aos elementos do formulário                    |
-| [script/components/Eyes.js](./script/components/Eyes.js)                   | Alternância independente da visibilidade dos campos de senha              |
-| [script/components/FormValidator.js](./script/components/FormValidator.js) | Validação nativa, mensagens de erro e confirmação das senhas              |
-| [script/components/Required.js](./script/components/Required.js)           | Aplicação dinâmica do atributo `required`                                 |
-| [.prettierrc](./.prettierrc)                                               | Configuração vazia do Prettier, que utiliza seus padrões                  |
-| [.prettierignore](./.prettierignore)                                       | Arquivo vazio atualmente reservado para exclusões de formatação           |
-| [.gitignore](./.gitignore)                                                 | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
-| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md)                             | Enunciado traduzido e especificações do desafio                           |
-| [documents/style-guide.md](./documents/style-guide.md)                     | Cores, tipografia, espaçamento e orientação de acessibilidade             |
-| [documents/checklist.md](./documents/checklist.md)                         | Checklist funcional do desafio                                            |
+| Arquivo                                                                          | Responsabilidade                                                          |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [index.html](./index.html)                                                       | Estrutura da página, cabeçalho, painel do operador e formulário           |
+| [styles/imports/import.css](./styles/imports/import.css)                         | Entrada que importa Normalize.css, estilos globais, blocos e fontes       |
+| [styles/style.css](./styles/style.css)                                           | Variáveis globais e classes utilitárias                                   |
+| [styles/blocks/page.css](./styles/blocks/page.css)                               | Fundo preto, distribuição geral e espaçamento da página                   |
+| [styles/blocks/header.css](./styles/blocks/header.css)                           | Título, subtítulo e tipografia do cabeçalho                               |
+| [styles/blocks/form.css](./styles/blocks/form.css)                               | Campos, checkbox, bordas decorativas, botões e estados do formulário      |
+| [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css)         | Painel lateral de status do operador                                      |
+| [styles/blocks/footer.css](./styles/blocks/footer.css)                           | Estilos do rodapé de atribuição                                           |
+| [assets/fonts/font.css](./assets/fonts/font.css)                                 | Declaração das fontes locais                                              |
+| [script/script.js](./script/script.js)                                           | Inicializa os módulos de validação e interação                            |
+| [script/components/Constants.js](./script/components/Constants.js)               | Referências compartilhadas aos elementos do formulário                    |
+| [script/components/Eyes.js](./script/components/Eyes.js)                         | Alternância independente da visibilidade dos campos de senha              |
+| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa e mensagens de erro                                      |
+| [script/components/ComparePasswords.js](./script/components/ComparePasswords.js) | Comparação das senhas e feedback específico para divergências             |
+| [script/components/Required.js](./script/components/Required.js)                 | Aplicação dinâmica do atributo `required`                                 |
+| [.prettierrc](./.prettierrc)                                                     | Configuração vazia do Prettier, que utiliza seus padrões                  |
+| [.prettierignore](./.prettierignore)                                             | Arquivo vazio atualmente reservado para exclusões de formatação           |
+| [.gitignore](./.gitignore)                                                       | Exclusões de dependências, ambientes, cobertura, builds e arquivos locais |
+| [README-INSTRUÇÕES.md](./README-INSTRUÇÕES.md)                                   | Enunciado traduzido e especificações do desafio                           |
+| [documents/style-guide.md](./documents/style-guide.md)                           | Cores, tipografia, espaçamento e orientação de acessibilidade             |
+| [documents/checklist.md](./documents/checklist.md)                               | Checklist funcional do desafio                                            |
 
 ## Arquitetura e organização dos estilos
 
@@ -285,7 +290,8 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado de cada campo de senha
 - `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado e aplica `form__input_invalid` quando a validação falha
-- `Constants.js` mantém referências compartilhadas aos campos de senha utilizados na validação
+- `ComparePasswords.js` compara os valores dos campos de senha e confirmação
+- `Constants.js` mantém referências compartilhadas aos elementos utilizados pelos módulos
 - `script.js` importa e executa os módulos na sequência necessária
 
 ### Validação durante a digitação
@@ -296,12 +302,15 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - O identificador do campo é usado para localizar o elemento `#errorMessage-{id}`
 - Campos inválidos recebem `form__input_invalid` e `form__error`
 - O texto da mensagem é preenchido com `validationMessage`
+- Mensagens de erro de validação recebem `font-size` de `0.8em`
 - Campos válidos removem `form__error` da mensagem e limpam o texto das entradas
+- O checkbox dos termos é incluído na validação nativa por meio do atributo `required`
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
+- O módulo `ComparePasswords.js` escreve uma mensagem específica no elemento de erro da confirmação e a destaca em vermelho
 - Cada campo de senha pode ser mostrado ou ocultado independentemente
 
-Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. A correspondência das senhas é comparada no módulo `FormValidator.js`. Regras específicas do desafio, como o formato permitido do callsign, ainda dependem de validação personalizada.
+Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. A correspondência das senhas é comparada no módulo `ComparePasswords.js`. Regras específicas do desafio, como o formato permitido do callsign, ainda dependem de validação personalizada.
 
 ## Como executar
 
@@ -430,6 +439,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Estilos de foco e hover                | Implementados parcialmente     |
 | Estrutura do painel do operador        | Implementada                   |
 | Campos obrigatórios via JavaScript     | Implementado                   |
+| Validação do aceite dos termos         | Implementada                   |
 | Validação nativa durante a digitação   | Implementada                   |
 | Feedback textual dos erros             | Implementado parcialmente      |
 | Confirmação das duas senhas            | Implementada                   |

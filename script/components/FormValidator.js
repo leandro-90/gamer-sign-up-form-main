@@ -17,6 +17,7 @@ function formValidator() {
       formInput.classList.add("form__input_invalid");
       errorMessage.classList.add("form__error");
       errorMessage.textContent = formInput.validationMessage;
+      errorMessage.style.fontSize = "0.8em";
     }
     if (form.checkValidity()) {
       submitButton.disabled = false;
