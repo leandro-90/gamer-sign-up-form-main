@@ -1,4 +1,5 @@
-import { form, submitButton, password, confirmPassword } from "./Constants.js";
+import { form, submitButton } from "./Constants.js";
+import { comparePasswords } from "./ComparePasswords.js";
 
 function formValidator() {
   form.addEventListener("input", (item) => {
@@ -20,22 +21,11 @@ function formValidator() {
     if (form.checkValidity()) {
       submitButton.disabled = false;
       submitButton.style.cursor = "pointer";
-      if (password.value !== confirmPassword.value) {
-        password.classList.add("form__input_invalid");
-        confirmPassword.classList.add("form__input_invalid");
-        submitButton.disabled = true;
-        submitButton.style.cursor = "not-allowed";
-        errorMessage.textContent = formInput.setCustomValidity("As senhas não conincidem!");
-      } else {
-        password.classList.remove("form__input_invalid");
-        confirmPassword.classList.remove("form__input_invalid");
-        submitButton.disabled = false;
-        errorMessage.textContent = "";
-      }
     } else {
       submitButton.disabled = true;
       submitButton.style.cursor = "not-allowed";
     }
+    comparePasswords();
   });
 }
 
