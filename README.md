@@ -11,7 +11,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. A correspondência entre as duas senhas também bloqueia o envio. As validações personalizadas do callsign, o medidor de força, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. A correspondência entre as duas senhas bloqueia o envio e o medidor visual responde ao comprimento da senha. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -44,7 +44,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, confirmação das senhas e alternância independente dos ícones de visibilidade.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, confirmação das senhas, feedback visual do comprimento da senha e alternância independente dos ícones de visibilidade.
 
 ## Prévia
 
@@ -71,7 +71,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Marcação visual do campo ativo
 - Botão de envio com estilo de destaque verde-limão
 - Contorno decorativo e marcador lateral verde nos quatro cantos do formulário
-- Medidor visual de quatro linhas para a força da senha
+- Medidor visual de quatro linhas atualizado conforme o comprimento da senha
 - Layout responsivo em largura reduzida
 - Fontes Orbitron e JetBrains Mono servidas localmente
 - Ícones SVG e favicon para a identidade da interface
@@ -94,7 +94,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Mensagens de erro personalizadas para cada regra
 - Mensagem personalizada para o aceite dos termos
 - Feedback visual e textual completo para todas as regras
-- Medidor real de força da senha
+- Medidor de força por complexidade da senha
 - Atualização dinâmica do painel “Operator ID”
 - Estados de carregamento e envio
 - Mensagem de cadastro concluído
@@ -112,7 +112,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 | ------------- | ------------------- | -------------------------------------------------------------- |
 | HTML5         | HTML semântico      | Estrutura da página, campos, rótulos e formulário              |
 | CSS3          | Regras nativas      | Layout, tipografia, cores, estados e responsividade            |
-| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa e confirmação das senhas |
+| JavaScript    | Módulos ES          | Campos obrigatórios, validação nativa, confirmação e feedback da senha |
 | Normalize.css | 8.0.1               | Normalização de estilos entre navegadores                      |
 
 ### CSS
@@ -254,7 +254,7 @@ gamer-sign-up-form-main/
 | [script/script.js](./script/script.js)                                           | Inicializa os módulos de validação e interação                            |
 | [script/components/Constants.js](./script/components/Constants.js)               | Referências compartilhadas aos elementos do formulário                    |
 | [script/components/Eyes.js](./script/components/Eyes.js)                         | Alternância independente da visibilidade dos campos de senha              |
-| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa e mensagens de erro                                      |
+| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa, mensagens de erro e feedback visual da senha             |
 | [script/components/ComparePasswords.js](./script/components/ComparePasswords.js) | Comparação das senhas e feedback específico para divergências             |
 | [script/components/Required.js](./script/components/Required.js)                 | Aplicação dinâmica do atributo `required`                                 |
 | [.prettierrc](./.prettierrc)                                                     | Configuração vazia do Prettier, que utiliza seus padrões                  |
@@ -289,7 +289,7 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado de cada campo de senha
-- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado e aplica `form__input_invalid` quando a validação falha
+- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha e atualiza as quatro linhas do medidor
 - `ComparePasswords.js` compara os valores dos campos de senha e confirmação
 - `Constants.js` mantém referências compartilhadas aos elementos utilizados pelos módulos
 - `script.js` importa e executa os módulos na sequência necessária
@@ -308,6 +308,8 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - O módulo `ComparePasswords.js` escreve uma mensagem específica no elemento de erro da confirmação e a destaca em vermelho
+- A mensagem de divergência é limpa quando os valores das duas senhas passam a coincidir
+- As quatro linhas do medidor recebem cores progressivas conforme o comprimento da senha: vermelho a partir de 3 caracteres, laranja a partir de 5, amarelo a partir de 7 e verde a partir de 8
 - Cada campo de senha pode ser mostrado ou ocultado independentemente
 
 Essa validação cobre as regras declaradas no HTML, como `required`, `minlength`, `maxlength` e `type="email"`. A correspondência das senhas é comparada no módulo `ComparePasswords.js`. Regras específicas do desafio, como o formato permitido do callsign, ainda dependem de validação personalizada.
@@ -387,7 +389,16 @@ O desafio exige que os usuários possam:
 - Visualizar estados de foco e hover
 - Adaptar o layout a diferentes tamanhos de tela
 
-### Regras previstas para a força da senha
+### Regras atuais do medidor visual
+
+- Menos de 3 caracteres: nenhuma linha ativada
+- 3 caracteres ou mais: primeira linha vermelha
+- 5 caracteres ou mais: segunda linha laranja
+- 7 caracteres ou mais: terceira linha amarela
+- 8 caracteres ou mais: quarta linha verde
+- O feedback atual considera apenas o comprimento; o mínimo de 8 caracteres continua sendo a regra obrigatória de validação
+
+### Regras previstas para a força por complexidade
 
 - Menos de 8 caracteres: fraca
 - 8 caracteres ou mais: atribuição de pontos por complexidade
@@ -444,7 +455,8 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Feedback textual dos erros             | Implementado parcialmente      |
 | Confirmação das duas senhas            | Implementada                   |
 | Destaque visual de senhas divergentes  | Implementado                   |
-| Medidor de força da senha              | Não implementado               |
+| Medidor visual por comprimento         | Implementado                   |
+| Medidor de força por complexidade      | Não implementado               |
 | Alternância visual dos ícones de senha | Implementada                   |
 | Mostrar/ocultar o conteúdo da senha    | Implementado independentemente |
 | Estado de envio                        | Não implementado               |
