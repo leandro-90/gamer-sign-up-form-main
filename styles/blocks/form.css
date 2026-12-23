@@ -162,7 +162,7 @@
 }
 
 .form__error {
-  color: red;
+  color: #ff0000;
   opacity: 100%;
 }
 
