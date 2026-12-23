@@ -307,8 +307,8 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - O checkbox dos termos é incluído na validação nativa por meio do atributo `required`
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
-- O módulo `ComparePasswords.js` escreve uma mensagem específica no elemento de erro da confirmação e a destaca em vermelho
-- A mensagem de divergência é limpa quando os valores das duas senhas passam a coincidir
+- O módulo `ComparePasswords.js` adiciona `form__error` ao elemento de erro da confirmação, escreve a mensagem específica e a destaca em vermelho
+- A mensagem de divergência é limpa e `form__error` é removido quando os valores das duas senhas passam a coincidir
 - As quatro linhas do medidor recebem cores progressivas conforme o comprimento da senha: vermelho a partir de 3 caracteres, laranja a partir de 5, amarelo a partir de 7 e verde a partir de 8
 - Cada campo de senha pode ser mostrado ou ocultado independentemente
 
