@@ -5,10 +5,12 @@ const readyState = document.getElementsByClassName(
   "form-Read-State__readyState",
 );
 const form = document.getElementsByTagName("form")[0];
-const pending = form.getElementsByClassName("form-Read-State__pending");
-const statusLinePassword = [...form.getElementsByClassName(
-  "form__input-statusLine",
-)];
+const pending = [
+  ...document.getElementsByClassName("form-Read-State__pending"),
+];
+const statusLinePassword = [
+  ...form.getElementsByClassName("form__input-statusLine"),
+];
 const inputs = [...form.getElementsByClassName("form__input")];
 const inputCheckBox = form.getElementsByClassName("form__inputCheckbox")[0];
 const error = form.getElementsByClassName("form__error");
