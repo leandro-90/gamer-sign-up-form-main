@@ -118,14 +118,21 @@
                 <span class="color">></span>
                 Callsign</label
               >
-              <input
-                class="form__input"
-                type="text"
-                id="userName"
-                pattern="[a-zA-Z0-9_\-]{3,20}"
-                placeholder="e.g. Vortex_07"
-                autocomplete="off"
-              />
+              <div class="form__inputContainer">
+                <input
+                  class="form__input"
+                  type="text"
+                  id="userName"
+                  pattern="[a-zA-Z0-9_\-]{3,20}"
+                  placeholder="e.g. Vortex_07"
+                  autocomplete="off"
+                />
+                <img
+                  class="form__iconChecked form__iconChecked_image"
+                  src="assets/images/icon-tick-20.svg"
+                  id="form__iconChecked-userName"
+                />
+              </div>
               <label
                 class="form__label-rules opacity"
                 id="errorMessage-userName"
@@ -133,13 +140,20 @@
               >
               <label class="form__label" for="email"
                 ><span class="color">></span> Email</label
-              ><input
-                class="form__input"
-                type="email"
-                id="email"
-                placeholder="you@example.com"
-              />
-              <span class="" id="errorMessage-email"></span>
+              >
+              <div class="form__inputContainer">
+                <input
+                  class="form__input"
+                  type="email"
+                  id="email"
+                  placeholder="you@example.com"
+                />
+                <img
+                  class="form__iconChecked form__iconChecked_image"
+                  src="assets/images/icon-tick-20.svg"
+                />
+              </div>
+              <span id="errorMessage-email"></span>
               <label class="form__label" for="password">
                 <span class="color">></span>
                 Password
@@ -150,6 +164,10 @@
                   type="password"
                   id="password"
                   minlength="8"
+                />
+                <img
+                  class="form__iconChecked"
+                  src="assets/images/icon-tick-20.svg"
                 />
                 <div class="form__eyeContainer">
                   <!-- Imagem eyeClosed padrão. -->
@@ -171,11 +189,13 @@
                 ><span class="form__input-statusLine"></span
                 ><span class="form__input-statusLine"></span>
               </div>
-              <label
-                class="form__label-rules opacity"
-                id="errorMessage-password"
-                >Use at least 8 characters</label
-              >
+              <div class="form__containerPassword">
+                <label
+                  class="form__label-rules opacity"
+                  id="errorMessage-password"
+                  >Use at least 8 characters</label
+                ><span class="form__passwordHintMessage"></span>
+              </div>
               <label class="form__label" for="confirmPassword"
                 ><span class="color">></span> Confirm password</label
               >
@@ -185,6 +205,10 @@
                   type="password"
                   id="confirmPassword"
                   minlength="8"
+                />
+                <img
+                  class="form__iconChecked"
+                  src="assets/images/icon-tick-20.svg"
                 />
                 <div class="form__eyeContainer">
                   <img
@@ -230,15 +254,6 @@
               Already an operator?
               <a href="#" class="form__login-link">Log in</a>
             </p>
-            <!--
-            Enter a callsign
-            Use at least 3 characters
-            Use 20 characters or fewer
-            Use letters, numbers, _ or - only
-            Enter your email
-            Enter a valid email, like you@example.com -->
-            <!-- Show / hide password button -->
-            <!-- At least 8 characters -->
             <!-- Dynamic: password strength -->
             <!-- Weak
             Fair
@@ -246,9 +261,6 @@
             Strong
             Enter a password -->
             <!-- Show / hide password button -->
-            <!-- Confirm your password
-            Passwords don't match
-            Accept the terms to continue -->
             <!-- Loading -->
             <!-- Transmitting_ -->
             <!-- Sign-up form ends -->

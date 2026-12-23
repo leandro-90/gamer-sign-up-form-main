@@ -22,6 +22,7 @@ const submitButton = form.getElementsByClassName(
 const eyeContainer = form.getElementsByClassName("form__eyeContainer");
 const password = document.querySelector("#password");
 const confirmPassword = document.querySelector("#confirmPassword");
+const textHintPassword = form.querySelector(".form__passwordHintMessage");
 
 export {
   assignment,
@@ -37,4 +38,5 @@ export {
   formItems,
   password,
   confirmPassword,
+  textHintPassword,
 };

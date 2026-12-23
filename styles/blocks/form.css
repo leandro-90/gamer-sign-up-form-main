@@ -248,3 +248,22 @@
 .form__icon-EyePasswordHide {
   display: none;
 }
+
+.form__containerPassword {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form__passwordHintMessage {
+  margin-top: 10px;
+}
+
+.form__iconChecked {
+  position: absolute;
+  right: 40px;
+  display: none;
+}
+
+.form__iconChecked_image {
+  right: 10px;
+}
