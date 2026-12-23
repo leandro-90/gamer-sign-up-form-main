@@ -164,6 +164,12 @@
 .form__error {
   color: #ff0000;
   opacity: 100%;
+  margin: 10px;
+}
+
+.form__error::before {
+  content: url("../../assets/images/icon-alert.svg");
+  margin-right: 10px;
 }
 
 .form__input:focus {
