@@ -5,8 +5,9 @@ function EyesToggle() {
     const elementChildrenEye = elementEye.children;
     const eyeClosed = elementChildrenEye[0];
     const eyeOpened = elementChildrenEye[1];
+    const password =
+    elementChildrenEye[0].parentElement.parentElement.firstElementChild;
     // Evento no olho fechado.
-    const password = elementChildrenEye[0].parentElement.previousElementSibling;
     eyeClosed.addEventListener("click", () => {
       eyeClosed.classList.toggle("form__icon-EyePasswordHide");
       eyeOpened.classList.toggle("form__icon-EyePasswordHide");
