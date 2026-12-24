@@ -1,4 +1,4 @@
-import { form, submitButton } from "./Constants.js";
+import { assignment, form, submitButton } from "./Constants.js";
 import { comparePasswords } from "./ComparePasswords.js";
 import { LineStatePassword } from "./StatusLinePassword.js";
 
@@ -19,6 +19,7 @@ function formValidator() {
         );
         pedingUserName.textContent = "ok".toUpperCase();
         pedingUserName.style.color = "";
+        assignment.textContent = formInput.value;
       }
       if (formInput.id === "email") {
         const pedingUserName = document.querySelector(
@@ -58,6 +59,7 @@ function formValidator() {
         );
         pedingUserName.textContent = "invalid".toUpperCase();
         pedingUserName.style.color = "red";
+        assignment.textContent = "Unassigned";
       }
       if (formInput.id === "email") {
         const pedingUserName = document.querySelector(

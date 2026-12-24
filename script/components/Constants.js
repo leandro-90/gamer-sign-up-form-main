@@ -1,6 +1,6 @@
 const assignment = document.getElementsByClassName(
   "form-Read-State__unassigned",
-);
+)[0];
 const readyState = document.getElementsByClassName(
   "form-Read-State__readyState",
 );
