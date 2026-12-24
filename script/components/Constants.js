@@ -1,7 +1,8 @@
 const assignment = document.getElementsByClassName(
   "form-Read-State__unassigned",
 )[0];
-let readyNumber =  document.querySelector(".form-Read-State__readyNumber");
+const readyState = document.querySelector(".form-Read-State__readyState");
+let readyNumber = document.querySelector(".form-Read-State__readyNumber");
 const form = document.getElementsByTagName("form")[0];
 const pending = [
   ...document.getElementsByClassName("form-Read-State__pending"),
@@ -24,6 +25,7 @@ const textHintPassword = form.querySelector(".form__passwordHintMessage");
 
 export {
   assignment,
+  readyState,
   readyNumber,
   checkedTerm,
   form,

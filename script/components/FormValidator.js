@@ -1,4 +1,10 @@
-import { assignment, form, readyNumber, submitButton } from "./Constants.js";
+import {
+  assignment,
+  form,
+  readyNumber,
+  readyState,
+  submitButton,
+} from "./Constants.js";
 import { comparePasswords } from "./ComparePasswords.js";
 import { LineStatePassword } from "./StatusLinePassword.js";
 
@@ -7,6 +13,11 @@ function formValidator() {
   function countTrue() {
     const countTrue = arrayNumbers.filter((item) => item === true).length;
     readyNumber.textContent = countTrue;
+    if (countTrue > 0) {
+      readyState.parentElement.style.opacity = "100%";
+    } else {
+      readyState.parentElement.style.opacity = "";
+    }
     return countTrue;
   }
   readyNumber.textContent = 0;
@@ -27,10 +38,13 @@ function formValidator() {
         pedingUserName.textContent = "ok".toUpperCase();
         pedingUserName.style.color = "";
         assignment.textContent = formInput.value;
+        assignment.style.color = "#15ff00";
         arrayNumbers[0] = true;
         countTrue();
-        console.log(countTrue());
-        console.log(arrayNumbers);
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "green";
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "green";
       }
       if (formInput.id === "email") {
         const pedingUserName = document.querySelector(
@@ -40,7 +54,11 @@ function formValidator() {
         pedingUserName.style.color = "";
         arrayNumbers[1] = true;
         countTrue();
-        console.log(arrayNumbers);
+        readyState.parentElement.style.opacity = "100%";
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "green";
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "green";
       }
       if (formInput.id === "password") {
         const pedingUserName = document.querySelector(
@@ -50,7 +68,11 @@ function formValidator() {
         pedingUserName.style.color = "";
         arrayNumbers[2] = true;
         countTrue();
-        console.log(arrayNumbers);
+        readyState.parentElement.style.opacity = "100%";
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "green";
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "green";
       }
       if (formInput.id === "confirmPassword") {
         const pedingUserName = document.querySelector(
@@ -60,7 +82,11 @@ function formValidator() {
         pedingUserName.style.color = "";
         arrayNumbers[3] = true;
         countTrue();
-        console.log(arrayNumbers);
+        readyState.parentElement.style.opacity = "100%";
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "green";
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "green";
       }
       if (formInput.id === "terms") {
         const pedingUserName = document.querySelector(
@@ -70,7 +96,11 @@ function formValidator() {
         pedingUserName.style.color = "";
         arrayNumbers[4] = true;
         countTrue();
-        console.log(arrayNumbers);
+        readyState.parentElement.style.opacity = "100%";
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "green";
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "green";
       }
       if (formInput.classList.contains("form__input")) {
         errorMessage.textContent = "";
@@ -83,8 +113,15 @@ function formValidator() {
         pedingUserName.textContent = "invalid".toUpperCase();
         pedingUserName.style.color = "red";
         assignment.textContent = "Unassigned";
+        assignment.style.color = "red";
+        assignment.style.opacity = "100%";
         arrayNumbers[0] = false;
         countTrue();
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "red";
+        itemPeding.classList.remove("opacity");
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "red";
       }
       if (formInput.id === "email") {
         const pedingUserName = document.querySelector(
@@ -94,6 +131,11 @@ function formValidator() {
         pedingUserName.style.color = "red";
         arrayNumbers[1] = false;
         countTrue();
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "red";
+        itemPeding.classList.remove("opacity");
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "red";
       }
       if (formInput.id === "password") {
         const pedingUserName = document.querySelector(
@@ -103,6 +145,11 @@ function formValidator() {
         pedingUserName.style.color = "red";
         arrayNumbers[2] = false;
         countTrue();
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "red";
+        itemPeding.classList.remove("opacity");
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "red";
       }
       if (formInput.id === "confirmPassword") {
         const pedingUserName = document.querySelector(
@@ -112,6 +159,11 @@ function formValidator() {
         pedingUserName.style.color = "red";
         arrayNumbers[3] = false;
         countTrue();
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "red";
+        itemPeding.classList.remove("opacity");
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "red";
       }
       if (formInput.id === "terms") {
         const pedingUserName = document.querySelector(
@@ -121,6 +173,11 @@ function formValidator() {
         pedingUserName.style.color = "red";
         arrayNumbers[4] = false;
         countTrue();
+        const itemPeding = document.querySelector(`#${formInput.id}-peding`);
+        itemPeding.style.color = "red";
+        itemPeding.classList.remove("opacity");
+        const linePeding = itemPeding.firstElementChild.nextElementSibling;
+        linePeding.style.backgroundColor = "red";
       }
       formInput.classList.add("form__input_invalid");
       errorMessage.classList.add("form__error");
@@ -132,9 +189,11 @@ function formValidator() {
       }
     }
     if (form.checkValidity()) {
+      readyState.style.color = "green";
       submitButton.disabled = false;
       submitButton.style.cursor = "pointer";
     } else {
+      readyState.style.color = "";
       submitButton.disabled = true;
       submitButton.style.cursor = "not-allowed";
     }
