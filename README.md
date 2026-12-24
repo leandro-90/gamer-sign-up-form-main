@@ -11,7 +11,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, a correspondência entre as duas senhas bloqueia o envio e o medidor visual responde ao comprimento da senha. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo e conta os campos válidos, a correspondência entre as duas senhas bloqueia o envio e o medidor visual responde ao comprimento da senha. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -44,7 +44,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, confirmação das senhas, feedback visual do comprimento da senha e alternância independente dos ícones de visibilidade.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha e alternância independente dos ícones de visibilidade.
 
 ## Prévia
 
@@ -84,6 +84,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Mensagens de erro com tamanho de fonte ajustado para melhor leitura
 - Indicador visual exibido ao lado de entradas válidas e ocultado quando elas são inválidas
 - Atualização do painel “Operator ID” com os estados `OK`, `INVALID` ou `REQUIRED`
+- Contador dinâmico de campos válidos no painel “Operator ID”, exibido como `N / 5 ready`
 - Alternância visual dos ícones para mostrar/ocultar senha
 - Confirmação de que as duas senhas são iguais antes de habilitar o envio
 - Visibilidade independente dos campos de senha
@@ -253,9 +254,9 @@ gamer-sign-up-form-main/
 | [styles/blocks/footer.css](./styles/blocks/footer.css)                           | Estilos do rodapé de atribuição                                           |
 | [assets/fonts/font.css](./assets/fonts/font.css)                                 | Declaração das fontes locais                                              |
 | [script/script.js](./script/script.js)                                           | Inicializa os módulos de validação e interação                            |
-| [script/components/Constants.js](./script/components/Constants.js)               | Referências compartilhadas aos elementos do formulário                    |
+| [script/components/Constants.js](./script/components/Constants.js)               | Referências compartilhadas aos elementos do formulário e do painel        |
 | [script/components/Eyes.js](./script/components/Eyes.js)                         | Alternância independente da visibilidade dos campos de senha              |
-| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa, mensagens de erro e feedback visual da senha             |
+| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa, contador de campos válidos e feedback visual da senha    |
 | [script/components/ComparePasswords.js](./script/components/ComparePasswords.js) | Comparação das senhas e feedback específico para divergências             |
 | [script/components/Required.js](./script/components/Required.js)                 | Aplicação dinâmica do atributo `required`                                 |
 | [.prettierrc](./.prettierrc)                                                     | Configuração vazia do Prettier, que utiliza seus padrões                  |
@@ -290,7 +291,7 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado de cada campo de senha
-- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha e atualiza as quatro linhas do medidor
+- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha, atualiza o contador `N / 5 ready` e controla as quatro linhas do medidor
 - `ComparePasswords.js` compara os valores dos campos de senha e confirmação
 - `Constants.js` mantém referências compartilhadas aos elementos utilizados pelos módulos
 - `script.js` importa e executa os módulos na sequência necessária
@@ -309,6 +310,7 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Campos válidos atualizam seu item no painel “Operator ID” para `OK`
 - Campos inválidos atualizam seu item no painel para `INVALID`
 - O aceite dos termos inválido atualiza seu item no painel para `REQUIRED`
+- O contador do painel começa em `0` e aumenta ou diminui conforme os cinco campos passam a válidos ou inválidos
 - O checkbox dos termos é incluído na validação nativa por meio do atributo `required`
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
@@ -455,6 +457,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Estilos de foco e hover                | Implementados parcialmente     |
 | Estrutura do painel do operador        | Implementada                   |
 | Atualização dinâmica do painel         | Implementada                   |
+| Contador de campos válidos             | Implementado                   |
 | Campos obrigatórios via JavaScript     | Implementado                   |
 | Validação do aceite dos termos         | Implementada                   |
 | Validação nativa durante a digitação   | Implementada                   |

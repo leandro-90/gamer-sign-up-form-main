@@ -1,9 +1,7 @@
 const assignment = document.getElementsByClassName(
   "form-Read-State__unassigned",
 )[0];
-let readyNumber = Number(
-  document.querySelector(".form-Read-State__readyNumber").textContent,
-);
+let readyNumber =  document.querySelector(".form-Read-State__readyNumber");
 const form = document.getElementsByTagName("form")[0];
 const pending = [
   ...document.getElementsByClassName("form-Read-State__pending"),
