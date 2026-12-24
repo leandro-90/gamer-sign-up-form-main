@@ -1,4 +1,4 @@
-import { assignment, form, submitButton } from "./Constants.js";
+import { assignment, form, readyNumber, submitButton } from "./Constants.js";
 import { comparePasswords } from "./ComparePasswords.js";
 import { LineStatePassword } from "./StatusLinePassword.js";
 
