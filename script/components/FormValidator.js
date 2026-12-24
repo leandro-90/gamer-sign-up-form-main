@@ -13,15 +13,89 @@ function formValidator() {
       formInput.classList.remove("form__input_invalid");
       errorMessage.classList.remove("form__error");
       imageChecked.style.display = "block";
+      if (formInput.id === "userName") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "ok".toUpperCase();
+        pedingUserName.style.color = "";
+      }
+      if (formInput.id === "email") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "ok".toUpperCase();
+        pedingUserName.style.color = "";
+      }
+      if (formInput.id === "password") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "ok".toUpperCase();
+        pedingUserName.style.color = "";
+      }
+      if (formInput.id === "confirmPassword") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "ok".toUpperCase();
+        pedingUserName.style.color = "";
+      }
+      if (formInput.id === "terms") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "ok".toUpperCase();
+        pedingUserName.style.color = "";
+      }
       if (formInput.classList.contains("form__input")) {
         errorMessage.textContent = "";
       }
     } else {
+      if (formInput.id === "userName") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "invalid".toUpperCase();
+        pedingUserName.style.color = "red";
+      }
+      if (formInput.id === "email") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "invalid".toUpperCase();
+        pedingUserName.style.color = "red";
+      }
+      if (formInput.id === "password") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "invalid".toUpperCase();
+        pedingUserName.style.color = "red";
+      }
+      if (formInput.id === "confirmPassword") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "invalid".toUpperCase();
+        pedingUserName.style.color = "red";
+      }
+      if (formInput.id === "terms") {
+        const pedingUserName = document.querySelector(
+          `#${formInput.id}-operator`,
+        );
+        pedingUserName.textContent = "required".toUpperCase();
+        pedingUserName.style.color = "red";
+      }
+
       formInput.classList.add("form__input_invalid");
       errorMessage.classList.add("form__error");
       errorMessage.textContent = formInput.validationMessage;
       errorMessage.style.fontSize = "0.8em";
       imageChecked.style.display = "none";
+      if (imageChecked.id === "terms") {
+        imageChecked.style.display = "block";
+      }
     }
     if (form.checkValidity()) {
       submitButton.disabled = false;

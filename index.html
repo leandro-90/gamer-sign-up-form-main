@@ -43,38 +43,38 @@
           <span class="form-Read-State__list-item">
             <li>Callsign</li>
             <p class="form-Read-state__line-item"></p>
-            <li class="form-Read-State__pending">Pending</li>
+            <li class="form-Read-State__pending" id="userName-operator">
+              Pending
+            </li>
           </span>
           <span class="form-Read-State__list-item">
             <li>Email</li>
             <p class="form-Read-state__line-item"></p>
-            <li class="form-Read-State__pending">Pending</li>
+            <li class="form-Read-State__pending" id="email-operator">
+              Pending
+            </li>
           </span>
           <span class="form-Read-State__list-item">
             <li>Password</li>
             <p class="form-Read-state__line-item"></p>
-            <li class="form-Read-State__pending">Pending</li>
+            <li class="form-Read-State__pending" id="password-operator">
+              Pending
+            </li>
           </span>
           <span class="form-Read-State__list-item">
             <li>Confirm</li>
             <p class="form-Read-state__line-item"></p>
-            <li class="form-Read-State__pending">Pending</li>
+            <li class="form-Read-State__pending" id="confirmPassword-operator">
+              Pending
+            </li>
           </span>
           <span class="form-Read-State__list-item">
             <li>Terms</li>
             <p class="form-Read-state__line-item"></p>
-            <li class="form-Read-State__pending">Required</li>
+            <li class="form-Read-State__pending" id="terms-operator">
+              Required
+            </li>
           </span>
-          <!-- Dynamic: row statuses -->
-          <!-- <li class="form-Read-State__list-item itemHide">OK</li>
-            <li class="form-Read-State__list-item itemHide">Locked</li> -->
-          <!-- Dynamic: fault codes shown on a row when its field has an error -->
-          <!-- <li class="form-Read-State__list-item itemHide">Missing</li>
-            <li class="form-Read-State__list-item itemHide">Too short</li>
-            <li class="form-Read-State__list-item itemHide">Too long</li>
-            <li class="form-Read-State__list-item itemHide">Bad character</li>
-            <li class="form-Read-State__list-item itemHide">Malformed</li>
-            <li class="form-Read-State__list-item itemHide">Mismatch</li> -->
         </ul>
       </section>
     </div>
@@ -230,7 +230,7 @@
                     type="checkbox"
                     id="terms"
                   />
-                  <label class="form__label-checkbox" for="terms" id=""
+                  <label class="form__label-checkbox" for="terms" id="terms"
                     >I accept the
                     <a href="#" class="form__label-checkboxLink">Terms</a> and
                     <a href="#" class="form__label-checkboxLink"

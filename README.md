@@ -11,7 +11,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. A correspondência entre as duas senhas bloqueia o envio e o medidor visual responde ao comprimento da senha. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, a correspondência entre as duas senhas bloqueia o envio e o medidor visual responde ao comprimento da senha. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -83,6 +83,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Feedback textual com as mensagens nativas do navegador
 - Mensagens de erro com tamanho de fonte ajustado para melhor leitura
 - Indicador visual exibido ao lado de entradas válidas e ocultado quando elas são inválidas
+- Atualização do painel “Operator ID” com os estados `OK`, `INVALID` ou `REQUIRED`
 - Alternância visual dos ícones para mostrar/ocultar senha
 - Confirmação de que as duas senhas são iguais antes de habilitar o envio
 - Visibilidade independente dos campos de senha
@@ -96,7 +97,6 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Mensagem personalizada para o aceite dos termos
 - Feedback visual e textual completo para todas as regras
 - Medidor de força por complexidade da senha
-- Atualização dinâmica do painel “Operator ID”
 - Estados de carregamento e envio
 - Mensagem de cadastro concluído
 - Navegação completa por teclado
@@ -306,6 +306,9 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Mensagens de erro de validação recebem `font-size` de `0.8em`
 - Campos válidos removem `form__error` da mensagem e limpam o texto das entradas
 - O elemento seguinte à entrada é exibido quando ela é válida e ocultado quando ela é inválida
+- Campos válidos atualizam seu item no painel “Operator ID” para `OK`
+- Campos inválidos atualizam seu item no painel para `INVALID`
+- O aceite dos termos inválido atualiza seu item no painel para `REQUIRED`
 - O checkbox dos termos é incluído na validação nativa por meio do atributo `required`
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
@@ -451,6 +454,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Estilos mobile/responsivos             | Em andamento                   |
 | Estilos de foco e hover                | Implementados parcialmente     |
 | Estrutura do painel do operador        | Implementada                   |
+| Atualização dinâmica do painel         | Implementada                   |
 | Campos obrigatórios via JavaScript     | Implementado                   |
 | Validação do aceite dos termos         | Implementada                   |
 | Validação nativa durante a digitação   | Implementada                   |
