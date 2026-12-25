@@ -147,7 +147,7 @@
 }
 
 .form__input_invalid:invalid {
-  border: darkred solid;
+  border: red solid;
 }
 
 .form__input_invalid {
