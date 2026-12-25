@@ -192,7 +192,9 @@ function formValidator() {
       readyState.style.color = "green";
       submitButton.disabled = false;
       submitButton.style.cursor = "pointer";
+      submitButton.classList.add("form__submitButton");
     } else {
+      submitButton.classList.remove("form__submitButton");
       readyState.style.color = "";
       submitButton.disabled = true;
       submitButton.style.cursor = "not-allowed";

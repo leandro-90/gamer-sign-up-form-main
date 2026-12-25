@@ -92,6 +92,8 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Alternância visual dos ícones para mostrar/ocultar senha
 - Confirmação de que as duas senhas são iguais antes de habilitar o envio
 - Visibilidade independente dos campos de senha
+- Ativação do estado visual do botão quando o formulário passa na validação nativa
+- Hover do botão habilitado com fundo branco e sombra verde-limão
 - Destaque visual em vermelho nos campos de senha e confirmação quando os valores não coincidem
 - Mensagem textual específica quando as senhas não coincidem
 
@@ -295,7 +297,7 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado de cada campo de senha
-- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha, atualiza o contador `N / 5 ready`, altera o feedback visual das linhas de status e controla as quatro linhas do medidor
+- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha, atualiza o contador `N / 5 ready`, altera o feedback visual das linhas de status, controla as quatro linhas do medidor e alterna a classe visual do botão de envio
 - `ComparePasswords.js` compara os valores dos campos de senha e confirmação
 - `Constants.js` mantém referências compartilhadas aos elementos utilizados pelos módulos
 - `script.js` importa e executa os módulos na sequência necessária
@@ -322,6 +324,8 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - O contador do painel começa em `0` e aumenta ou diminui conforme os cinco campos passam a válidos ou inválidos
 - O checkbox dos termos é incluído na validação nativa por meio do atributo `required`
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
+- Quando o formulário é válido, o botão recebe `form__submitButton`, fica habilitado e passa a usar o hover com fundo branco e sombra verde-limão
+- Quando o formulário deixa de ser válido, o botão perde `form__submitButton`, volta a ficar desabilitado e usa o cursor `not-allowed`
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - O módulo `ComparePasswords.js` adiciona `form__error` ao elemento de erro da confirmação, escreve a mensagem específica e a destaca em vermelho
 - A mensagem de divergência é limpa e `form__error` é removido quando os valores das duas senhas passam a coincidir

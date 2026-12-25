@@ -228,6 +228,11 @@
   opacity: 40%;
 }
 
+.form__submitButton:hover {
+  background-color: white;
+  box-shadow: 5px 5px #bff538;
+}
+
 .form__buttonSubmit-disabled {
   width: 100%;
   padding: 15px;
