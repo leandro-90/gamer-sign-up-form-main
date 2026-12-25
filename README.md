@@ -11,7 +11,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, altera a cor das linhas de status e conta os campos válidos; a correspondência entre as duas senhas bloqueia o envio, o medidor visual responde ao comprimento da senha e o envio válido apresenta o estado textual `Transmitting_` com uma camada visual de fundo. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio real, o conteúdo da conclusão do cadastro e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, altera a cor das linhas de status e conta os campos válidos; a correspondência entre as duas senhas bloqueia o envio, o medidor visual responde ao comprimento da senha e o envio válido apresenta o estado textual `Transmitting_`, uma camada de fundo e a tela de conclusão com o callsign informado. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio real e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -44,7 +44,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha, alternância independente dos ícones de visibilidade e um estado textual de transmissão com camada visual de fundo ao enviar o formulário válido.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha, alternância independente dos ícones de visibilidade e um estado textual de transmissão com tela de conclusão ao enviar o formulário válido.
 
 ## Prévia
 
@@ -99,7 +99,8 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Mensagem textual específica quando as senhas não coincidem
 - Impedimento do envio padrão e alteração do botão para o estado textual `Transmitting_` ao enviar o formulário válido
 - Exibição da camada `.form__fundBlack` ao enviar o formulário válido
-- Estrutura visual centralizada para uma futura tela de conclusão do cadastro
+- Tela de conclusão centralizada com ícone, título `Handshake complete`, callsign dinâmico e botão `Continue to log in`
+- Atualização do estado do painel para `provisioned` com efeito visual de brilho ao concluir o fluxo local
 
 ### Planejadas
 
@@ -108,8 +109,8 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Mensagem personalizada para o aceite dos termos
 - Feedback visual e textual completo para todas as regras
 - Medidor de força por complexidade da senha
-- Envio real, carregamento assíncrono e conclusão do cadastro
-- Mensagem de cadastro concluído
+- Envio real e carregamento assíncrono
+- Navegação funcional do botão `Continue to log in`
 - Navegação completa por teclado
 - Associação das mensagens de erro à tecnologia assistiva
 - Testes de acessibilidade
@@ -138,7 +139,8 @@ O projeto utiliza recursos nativos de CSS, incluindo:
 - Media query para alterações em telas menores
 - Posicionamento absoluto para cantos decorativos e ícones
 - Uso de `z-index` para manter os marcadores decorativos sobre os demais elementos
-- Camadas posicionadas para o fundo e o conteúdo da conclusão do cadastro
+- Camadas posicionadas para o fundo e o conteúdo da tela de conclusão
+- Tipografia Orbitron, espaçamento e estilos específicos para o título, a mensagem e o botão da conclusão
 - Importação modular por meio de `@import`
 
 ### Fontes
@@ -268,7 +270,7 @@ gamer-sign-up-form-main/
 | [script/script.js](./script/script.js)                                           | Inicializa os módulos de validação e interação                            |
 | [script/components/Constants.js](./script/components/Constants.js)               | Referências compartilhadas aos elementos do formulário, contador e painel |
 | [script/components/Eyes.js](./script/components/Eyes.js)                         | Alternância independente da visibilidade dos campos de senha              |
-| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa, contador de campos válidos e feedback visual da senha    |
+| [script/components/FormValidator.js](./script/components/FormValidator.js)       | Validação nativa, contador, feedback da senha e tela de conclusão          |
 | [script/components/ComparePasswords.js](./script/components/ComparePasswords.js) | Comparação das senhas e feedback específico para divergências             |
 | [script/components/Required.js](./script/components/Required.js)                 | Aplicação dinâmica do atributo `required`                                 |
 | [.prettierrc](./.prettierrc)                                                     | Configuração vazia do Prettier, que utiliza seus padrões                  |
@@ -303,7 +305,7 @@ O arquivo `script/script.js` inicializa os módulos:
 - `Constants.js` reúne as referências aos elementos do formulário
 - `Required.js` adiciona `required` aos campos de entrada
 - `Eyes.js` troca entre os ícones de olho aberto e fechado de cada campo de senha
-- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha, atualiza o contador `N / 5 ready`, altera o feedback visual das linhas de status, controla as quatro linhas do medidor e alterna a classe visual do botão de envio
+- `FormValidator.js` observa o evento `input` no formulário, usa `checkValidity()` para validar o campo editado, aplica `form__input_invalid` quando a validação falha, atualiza o contador `N / 5 ready`, altera o feedback visual das linhas de status, controla as quatro linhas do medidor, alterna a classe visual do botão de envio e ativa a tela de conclusão após o envio válido
 - `ComparePasswords.js` compara os valores dos campos de senha e confirmação
 - `Constants.js` mantém referências compartilhadas aos elementos utilizados pelos módulos
 - `script.js` importa e executa os módulos na sequência necessária
@@ -333,7 +335,9 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Quando o formulário é válido, o botão recebe `form__submitButton`, fica habilitado e passa a usar o hover com fundo branco e sombra verde-limão
 - Quando o formulário deixa de ser válido, o botão perde `form__submitButton`, volta a ficar desabilitado e usa o cursor `not-allowed`
 - Quando o formulário válido é enviado, o comportamento padrão é impedido, o botão muda para o estado textual `Transmitting_` com fundo preto, borda verde-limão e texto na mesma cor, e a camada `.form__fundBlack` passa a ser exibida
-- A camada de conclusão ocupa toda a área do formulário, centraliza seu conteúdo e usa uma superfície preta para o bloco interno
+- A tela de conclusão ocupa toda a área do formulário, centraliza o conteúdo e apresenta o ícone de confirmação, o título `Handshake complete`, o callsign informado e o botão `Continue to log in`
+- O callsign exibido na conclusão é copiado do identificador atualizado no painel
+- Ao concluir o fluxo local, o texto do painel muda para `provisioned` e recebe transição e brilho verde
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - O módulo `ComparePasswords.js` adiciona `form__error` ao elemento de erro da confirmação, escreve a mensagem específica e a destaca em vermelho
 - A mensagem de divergência é limpa e `form__error` é removido quando os valores das duas senhas passam a coincidir
@@ -490,8 +494,8 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Alternância visual dos ícones de senha | Implementada                   |
 | Mostrar/ocultar o conteúdo da senha    | Implementado independentemente |
 | Estado de envio                        | Implementado parcialmente      |
-| Estrutura visual de conclusão          | Implementada parcialmente      |
-| Mensagem de sucesso                    | Não implementada               |
+| Estrutura visual de conclusão          | Implementada                   |
+| Mensagem de sucesso                    | Implementada                   |
 | Acessibilidade dinâmica                | Não implementada               |
 | Testes automatizados                   | Não configurados               |
 

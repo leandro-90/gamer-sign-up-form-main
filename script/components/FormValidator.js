@@ -203,6 +203,12 @@ function formValidator() {
         submitButton.style.color = "#c0f538ad";
         const fundBlack = form.querySelector(".form__fundBlack");
         fundBlack.style.display = "block";
+        const userNameValue = form.querySelector(".form__userNameValue");
+        userNameValue.textContent = assignment.textContent;
+        userNameValue.style.color = "#15ff00";
+        readyState.textContent = "provisioned";
+        readyState.style.transition = "0.5s";
+        readyState.style.textShadow = "0 0 15px #15ff00";
       });
     } else {
       submitButton.classList.remove("form__submitButton");
