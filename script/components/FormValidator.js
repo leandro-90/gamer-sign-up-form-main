@@ -207,8 +207,9 @@ function formValidator() {
         userNameValue.textContent = assignment.textContent;
         userNameValue.style.color = "#15ff00";
         readyState.textContent = "provisioned";
-        readyState.style.transition = "0.5s";
-        readyState.style.textShadow = "0 0 15px #15ff00";
+        readyState.style.transition = "0.8s";
+        readyState.style.fontSize = "2em";
+        readyState.style.textShadow = "0 0 15px #15ff00cb";
       });
     } else {
       submitButton.classList.remove("form__submitButton");
