@@ -11,7 +11,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, altera a cor das linhas de status e conta os campos válidos; a correspondência entre as duas senhas bloqueia o envio, o medidor visual responde ao comprimento da senha e o envio válido apresenta o estado textual `Transmitting_`. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio real, a conclusão do cadastro e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, altera a cor das linhas de status e conta os campos válidos; a correspondência entre as duas senhas bloqueia o envio, o medidor visual responde ao comprimento da senha e o envio válido apresenta o estado textual `Transmitting_` com uma camada visual de fundo. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio real, o conteúdo da conclusão do cadastro e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -44,7 +44,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha, alternância independente dos ícones de visibilidade e um estado textual de transmissão ao enviar o formulário válido.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha, alternância independente dos ícones de visibilidade e um estado textual de transmissão com camada visual de fundo ao enviar o formulário válido.
 
 ## Prévia
 
@@ -98,6 +98,8 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Destaque visual em vermelho nos campos de senha e confirmação quando os valores não coincidem
 - Mensagem textual específica quando as senhas não coincidem
 - Impedimento do envio padrão e alteração do botão para o estado textual `Transmitting_` ao enviar o formulário válido
+- Exibição da camada `.form__fundBlack` ao enviar o formulário válido
+- Estrutura visual centralizada para uma futura tela de conclusão do cadastro
 
 ### Planejadas
 
@@ -135,6 +137,8 @@ O projeto utiliza recursos nativos de CSS, incluindo:
 - Estados `:hover` e `:focus`
 - Media query para alterações em telas menores
 - Posicionamento absoluto para cantos decorativos e ícones
+- Uso de `z-index` para manter os marcadores decorativos sobre os demais elementos
+- Camadas posicionadas para o fundo e o conteúdo da conclusão do cadastro
 - Importação modular por meio de `@import`
 
 ### Fontes
@@ -257,7 +261,7 @@ gamer-sign-up-form-main/
 | [styles/style.css](./styles/style.css)                                           | Variáveis globais e classes utilitárias                                   |
 | [styles/blocks/page.css](./styles/blocks/page.css)                               | Fundo preto, distribuição geral e espaçamento da página                   |
 | [styles/blocks/header.css](./styles/blocks/header.css)                           | Título, subtítulo e tipografia do cabeçalho                               |
-| [styles/blocks/form.css](./styles/blocks/form.css)                               | Campos, checkbox, bordas decorativas, botões e estados do formulário      |
+| [styles/blocks/form.css](./styles/blocks/form.css)                               | Campos, checkbox, bordas decorativas, botões, camadas de conclusão e estados do formulário |
 | [styles/blocks/form-Read-State.css](./styles/blocks/form-Read-State.css)         | Painel lateral de status do operador                                      |
 | [styles/blocks/footer.css](./styles/blocks/footer.css)                           | Estilos do rodapé de atribuição                                           |
 | [assets/fonts/font.css](./assets/fonts/font.css)                                 | Declaração das fontes locais                                              |
@@ -328,7 +332,8 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Quando o formulário é válido, o botão recebe `form__submitButton`, fica habilitado e passa a usar o hover com fundo branco e sombra verde-limão
 - Quando o formulário deixa de ser válido, o botão perde `form__submitButton`, volta a ficar desabilitado e usa o cursor `not-allowed`
-- Quando o formulário válido é enviado, o comportamento padrão é impedido e o botão muda para o estado textual `Transmitting_`, com fundo preto, borda verde-limão e texto na mesma cor
+- Quando o formulário válido é enviado, o comportamento padrão é impedido, o botão muda para o estado textual `Transmitting_` com fundo preto, borda verde-limão e texto na mesma cor, e a camada `.form__fundBlack` passa a ser exibida
+- A camada de conclusão ocupa toda a área do formulário, centraliza seu conteúdo e usa uma superfície preta para o bloco interno
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - O módulo `ComparePasswords.js` adiciona `form__error` ao elemento de erro da confirmação, escreve a mensagem específica e a destaca em vermelho
 - A mensagem de divergência é limpa e `form__error` é removido quando os valores das duas senhas passam a coincidir
@@ -485,6 +490,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Alternância visual dos ícones de senha | Implementada                   |
 | Mostrar/ocultar o conteúdo da senha    | Implementado independentemente |
 | Estado de envio                        | Implementado parcialmente      |
+| Estrutura visual de conclusão          | Implementada parcialmente      |
 | Mensagem de sucesso                    | Não implementada               |
 | Acessibilidade dinâmica                | Não implementada               |
 | Testes automatizados                   | Não configurados               |

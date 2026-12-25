@@ -28,6 +28,7 @@
   background-color: #bff538;
   width: 10%;
   height: 6%;
+  z-index: 1;
 }
 
 .form-nexus__blockBorder_first {
@@ -274,4 +275,32 @@
 
 .form__iconChecked_image {
   right: 10px;
+}
+
+.form__fundBlack {
+  background-color: black;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* display: none; */
+}
+
+.form__completeRecord {
+  background-color: rgba(0, 0, 128, 0.247);
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form__completRrecord-content {
+  height: 50%;
+  width: 85%;
+  background-color: black;
 }

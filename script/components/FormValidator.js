@@ -201,6 +201,8 @@ function formValidator() {
         submitButton.style.boxShadow = "none";
         submitButton.textContent = "Transmitting_";
         submitButton.style.color = "#c0f538ad";
+        const fundBlack = form.querySelector(".form__fundBlack");
+        fundBlack.style.display = "block";
       });
     } else {
       submitButton.classList.remove("form__submitButton");
