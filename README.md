@@ -11,7 +11,7 @@
 
 Solução web responsiva para o desafio **Gamer sign-up form** do Frontend Mentor. O projeto recria a interface de cadastro da rede fictícia **NEONCORE** com uma identidade visual inspirada em sistemas futuristas e interfaces de jogos competitivos.
 
-> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, altera a cor das linhas de status e conta os campos válidos; a correspondência entre as duas senhas bloqueia o envio e o medidor visual responde ao comprimento da senha. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio e os testes automatizados ainda estão pendentes.
+> **Estado atual: em desenvolvimento.** A estrutura da interface, os estilos principais, os campos obrigatórios e a validação nativa durante a digitação já estão implementados. O painel do operador acompanha o estado de cada campo, altera a cor das linhas de status e conta os campos válidos; a correspondência entre as duas senhas bloqueia o envio, o medidor visual responde ao comprimento da senha e o envio válido apresenta o estado textual `Transmitting_`. As validações personalizadas do callsign, a avaliação de força por complexidade, o envio real, a conclusão do cadastro e os testes automatizados ainda estão pendentes.
 
 ## Sumário
 
@@ -44,7 +44,7 @@ A interface contém um cabeçalho com identidade da marca, um painel com o statu
 - Botão de inicialização da conta
 - Links de termos, política e login
 
-O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha e alternância independente dos ícones de visibilidade.
+O layout foi construído com HTML semântico, CSS modular e recursos locais. O JavaScript está organizado em módulos e já aplica os campos obrigatórios, validação nativa básica durante a digitação, contagem dos campos válidos no painel do operador, confirmação das senhas, feedback visual do comprimento da senha, alternância independente dos ícones de visibilidade e um estado textual de transmissão ao enviar o formulário válido.
 
 ## Prévia
 
@@ -94,8 +94,10 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Visibilidade independente dos campos de senha
 - Ativação do estado visual do botão quando o formulário passa na validação nativa
 - Hover do botão habilitado com fundo branco e sombra verde-limão
+- Transição suave de 0,5 segundo nos estados de hover dos campos e do botão habilitado
 - Destaque visual em vermelho nos campos de senha e confirmação quando os valores não coincidem
 - Mensagem textual específica quando as senhas não coincidem
+- Impedimento do envio padrão e alteração do botão para o estado textual `Transmitting_` ao enviar o formulário válido
 
 ### Planejadas
 
@@ -104,7 +106,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Mensagem personalizada para o aceite dos termos
 - Feedback visual e textual completo para todas as regras
 - Medidor de força por complexidade da senha
-- Estados de carregamento e envio
+- Envio real, carregamento assíncrono e conclusão do cadastro
 - Mensagem de cadastro concluído
 - Navegação completa por teclado
 - Associação das mensagens de erro à tecnologia assistiva
@@ -326,6 +328,7 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Quando as senhas não coincidem, o botão de envio permanece desabilitado
 - Quando o formulário é válido, o botão recebe `form__submitButton`, fica habilitado e passa a usar o hover com fundo branco e sombra verde-limão
 - Quando o formulário deixa de ser válido, o botão perde `form__submitButton`, volta a ficar desabilitado e usa o cursor `not-allowed`
+- Quando o formulário válido é enviado, o comportamento padrão é impedido e o botão muda para o estado textual `Transmitting_`, com fundo preto, borda verde-limão e texto na mesma cor
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - O módulo `ComparePasswords.js` adiciona `form__error` ao elemento de erro da confirmação, escreve a mensagem específica e a destaca em vermelho
 - A mensagem de divergência é limpa e `form__error` é removido quando os valores das duas senhas passam a coincidir
@@ -481,7 +484,7 @@ A estrutura já utiliza rótulos associados aos campos e navegação nativa do n
 | Medidor de força por complexidade      | Não implementado               |
 | Alternância visual dos ícones de senha | Implementada                   |
 | Mostrar/ocultar o conteúdo da senha    | Implementado independentemente |
-| Estado de envio                        | Não implementado               |
+| Estado de envio                        | Implementado parcialmente      |
 | Mensagem de sucesso                    | Não implementada               |
 | Acessibilidade dinâmica                | Não implementada               |
 | Testes automatizados                   | Não configurados               |

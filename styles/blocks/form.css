@@ -179,6 +179,7 @@
 
 .form__input:hover,
 .form__inputCheckbox:hover {
+  transition: 0.5s;
   border-color: #bff538;
 }
 
@@ -231,6 +232,7 @@
 .form__submitButton:hover {
   background-color: white;
   box-shadow: 5px 5px #bff538;
+  transition-duration: 0.5s;
 }
 
 .form__buttonSubmit-disabled {
@@ -242,6 +244,7 @@
   font-size: 0.9em;
   background-color: hsla(77, 90%, 59%, 0.7);
   cursor: not-allowed;
+  border: none;
 }
 
 .form__login {

@@ -193,6 +193,15 @@ function formValidator() {
       submitButton.disabled = false;
       submitButton.style.cursor = "pointer";
       submitButton.classList.add("form__submitButton");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitButton.style.backgroundColor = "black";
+        submitButton.style.color = "white";
+        submitButton.style.border = "#c0f538ad solid";
+        submitButton.style.boxShadow = "none";
+        submitButton.textContent = "Transmitting_";
+        submitButton.style.color = "#c0f538ad";
+      });
     } else {
       submitButton.classList.remove("form__submitButton");
       readyState.style.color = "";
