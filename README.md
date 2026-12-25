@@ -100,7 +100,7 @@ A pasta `design/` contém os layouts de referência desktop e mobile, além das 
 - Impedimento do envio padrão e alteração do botão para o estado textual `Transmitting_` ao enviar o formulário válido
 - Exibição da camada `.form__fundBlack` ao enviar o formulário válido
 - Tela de conclusão centralizada com ícone, título `Handshake complete`, callsign dinâmico e botão `Continue to log in`
-- Atualização do estado do painel para `provisioned` com efeito visual de brilho ao concluir o fluxo local
+- Atualização do estado do painel para `provisioned` com transição de `0.8s`, tamanho de fonte `2em` e efeito visual de brilho verde ao concluir o fluxo local
 
 ### Planejadas
 
@@ -337,7 +337,7 @@ O formulário possui `novalidate` para evitar os avisos padrão do navegador dur
 - Quando o formulário válido é enviado, o comportamento padrão é impedido, o botão muda para o estado textual `Transmitting_` com fundo preto, borda verde-limão e texto na mesma cor, e a camada `.form__fundBlack` passa a ser exibida
 - A tela de conclusão ocupa toda a área do formulário, centraliza o conteúdo e apresenta o ícone de confirmação, o título `Handshake complete`, o callsign informado e o botão `Continue to log in`
 - O callsign exibido na conclusão é copiado do identificador atualizado no painel
-- Ao concluir o fluxo local, o texto do painel muda para `provisioned` e recebe transição e brilho verde
+- Ao concluir o fluxo local, o texto do painel muda para `provisioned`, recebe uma transição de `0.8s`, aumenta para `2em` e ganha brilho verde com transparência
 - Os campos de senha e confirmação recebem `form__input_invalid` e uma borda vermelha quando os valores são diferentes
 - O módulo `ComparePasswords.js` adiciona `form__error` ao elemento de erro da confirmação, escreve a mensagem específica e a destaca em vermelho
 - A mensagem de divergência é limpa e `form__error` é removido quando os valores das duas senhas passam a coincidir
